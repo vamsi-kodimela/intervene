@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+packages/extension/key.private.pem
+test-results/
+playwright-report/
+screenshots/

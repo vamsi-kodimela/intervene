@@ -1,0 +1,21 @@
+{
+  "name": "intervene",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-first request interception and mocking for Chrome, with an MCP server for agents.",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @intervene/core && npm run build -w @intervene/extension && npm run build -w intervene",
+    "dev": "npm run dev -w @intervene/extension",
+    "test": "npm run test -w @intervene/core",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "e2e": "npm run test -w @intervene/e2e",
+    "screenshots": "npm exec -w @intervene/e2e -- tsx scripts/screenshots.ts ../../screenshots",
+    "install:host": "node packages/host/dist/cli.js install"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
