@@ -3,11 +3,16 @@
   "version": "0.1.0",
   "description": "MCP host and installer for The Intervene Chrome extension.",
   "type": "module",
-  "bin": { "the-intervene": "./dist/cli.js" },
-  "files": ["dist"],
+  "bin": {
+    "the-intervene": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
@@ -18,5 +23,22 @@
     "esbuild": "^0.24.0",
     "typescript": "^5.6.3"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vamsi-kodimela/intervene.git",
+    "directory": "packages/host"
+  },
+  "homepage": "https://github.com/vamsi-kodimela/intervene#readme",
+  "keywords": [
+    "mcp",
+    "chrome-extension",
+    "mock",
+    "api",
+    "intercept",
+    "requests"
+  ]
 }

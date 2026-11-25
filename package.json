@@ -14,7 +14,9 @@
     "e2e": "npm run test -w @intervene/e2e",
     "screenshots": "npm exec -w @intervene/e2e -- tsx scripts/screenshots.ts ../../screenshots",
     "install:host": "node packages/host/dist/cli.js install",
-    "brand": "npm exec -w @intervene/e2e -- tsx scripts/render-brand.ts"
+    "brand": "npm exec -w @intervene/e2e -- tsx scripts/render-brand.ts",
+    "store-assets": "npm exec -w @intervene/e2e -- tsx scripts/store-assets.ts",
+    "zip": "node packages/extension/scripts/zip.mjs"
   },
   "engines": {
     "node": ">=22"

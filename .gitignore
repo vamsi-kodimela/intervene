@@ -6,3 +6,5 @@ packages/extension/key.private.pem
 test-results/
 playwright-report/
 screenshots/
+release/
+store/
