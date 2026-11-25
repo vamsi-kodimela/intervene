@@ -97,15 +97,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 7vw, 5.5rem)); padding-bottom: clamp(2rem, 5vw, 4rem); }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); gap: 2.5rem; align-items: center; }
 @media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } .hero .ink { max-width: 440px; margin: 0 auto; } }
-.hero-copy { display: grid; gap: 1.5rem; justify-items: start; max-width: 40rem; }
+.hero-copy { display: grid; gap: 1.6rem; justify-items: start; max-width: 40rem; }
 .hero .lede { max-width: 34rem; font-size: 1.15rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .pill { display: inline-flex; align-items: center; gap: .55rem; font-size: .82rem; color: var(--muted); }
 .pill b { color: var(--accent); font-weight: 700; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
-.roles { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
-.roles a { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; font-size: .84rem; padding: .4rem .75rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
-.roles a b { font-weight: 700; color: var(--fg); }
-.roles a:hover { border-color: var(--accent); color: var(--fg); }
+.forwho { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+.forwho a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .2em; }
+.forwho a:hover { text-decoration-color: var(--accent); }
 
 /* hero prompt */
 .stage { display: grid; gap: .25rem; justify-items: center; min-width: 0; }
@@ -264,14 +263,7 @@ footer .brand { font-size: .95rem; color: var(--fg); }
         <a class="btn primary" href="https://chromewebstore.google.com/detail/bhjfjnjnpdjkklklicpccmemhkjcghfc">Add to Chrome</a>
         <a class="btn" href="#who">See the use cases</a>
       </div>
-      <div class="roles r d3" aria-label="Who uses it">
-        <a href="#uc-sales"><b>Sales</b> demo any plan, any account</a>
-        <a href="#uc-eng"><b>Engineering</b> build before the API exists</a>
-        <a href="#uc-qa"><b>QA</b> reproduce any failure on demand</a>
-        <a href="#uc-pm"><b>Product</b> see every edge case</a>
-        <a href="#uc-design"><b>Design</b> review with real content</a>
-        <a href="#uc-support"><b>Support</b> replay a customer's bug</a>
-      </div>
+      <p class="forwho r d3">For <a href="#uc-sales">sales</a>, <a href="#uc-eng">engineering</a>, <a href="#uc-qa">QA</a>, <a href="#uc-pm">product</a>, <a href="#uc-design">design</a> and <a href="#uc-support">support</a>.</p>
     </div>
     <div class="stage r d2">
       <img class="ink" src="assets/ink/hero.webp" width="1024" height="1024" alt="A relaxed person with a laptop redirecting a stream of envelopes with one hand" fetchpriority="high">
