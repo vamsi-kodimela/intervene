@@ -99,7 +99,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.25rem; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: .95rem; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--fg); cursor: pointer; font-family: var(--body); line-height: 1.2; }
 .btn.primary { background: var(--grad-btn); border-color: transparent; color: #fff; box-shadow: 0 10px 30px var(--glow), inset 0 1px 0 rgba(255,255,255,.2); }
 .btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
-.btn:focus-visible, .copy:focus-visible, a:focus-visible, .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, .copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn.small { padding: .55rem .9rem; font-size: .85rem; border-radius: 10px; }
 .cmd { display: inline-flex; align-items: center; gap: .6rem; background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: .6rem .6rem .6rem 1rem; font-family: var(--mono); font-size: .86rem; max-width: 100%; min-width: 0; }
 .cmd code { overflow-x: auto; white-space: nowrap; min-width: 0; flex: 1 1 auto; scrollbar-width: thin; }
@@ -156,25 +156,28 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .benefit .big em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); }
 .benefit p { color: var(--muted); font-size: .95rem; position: relative; }
 
-/* personas */
-.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
-.tab { border: 1px solid var(--line-2); background: var(--bg-2); color: var(--muted); border-radius: 999px; padding: .6rem 1.05rem; font: 500 .9rem var(--body); cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; }
-.tab svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-@media (prefers-reduced-motion: no-preference) { .tab { transition: background .2s, color .2s, border-color .2s; } }
-.persona { display: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
-.persona.on { display: grid; }
-@media (prefers-reduced-motion: no-preference) { .persona.on { animation: rise .45s cubic-bezier(.2,.7,.2,1); } @keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } } }
-@media (max-width: 860px) { .persona { grid-template-columns: 1fr; } .persona .paper { order: -1; max-width: 420px; } }
-.persona-copy { display: grid; gap: 1.1rem; }
-.persona-copy h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 700; letter-spacing: -.02em; }
-.persona-copy p { color: var(--muted); }
-.ask { border-left: 3px solid var(--accent); padding: .35rem 0 .35rem 1rem; display: grid; gap: .25rem; }
-.ask small { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
-.ask q { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.3; quotes: "“" "”"; }
-.uses { display: flex; flex-wrap: wrap; gap: .4rem; }
-.uses code { font-size: .72rem; padding: .24rem .6rem; border-radius: 999px; background: var(--bg-3); color: var(--muted); }
-.persona .paper { aspect-ratio: 1; }
+/* use cases */
+.uc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 900px) { .uc-grid { grid-template-columns: 1fr; } }
+.uc { border-radius: 26px; padding: 1.5rem; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 1.4rem; align-items: center; scroll-margin-top: 80px; }
+@media (max-width: 560px) { .uc { grid-template-columns: 1fr; } .uc .paper { max-width: 300px; } }
+.uc .paper { aspect-ratio: 1; border-radius: 20px; }
+.uc-copy { display: grid; gap: .7rem; min-width: 0; }
+.uc .role { display: inline-flex; align-items: center; gap: .45rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--role); }
+.uc .role::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--role); }
+.uc h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.14; }
+.uc p { color: var(--muted); font-size: .94rem; }
+.uc .ask { border-left: 3px solid var(--role); padding: .2rem 0 .2rem .9rem; display: grid; gap: .15rem; }
+.uc .ask small { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+.uc .ask q { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.3; quotes: "\201C" "\201D"; }
+.uc.eng { --role: #4f46e5 } .uc.qa { --role: #0d9488 } .uc.pm { --role: #b45309 } .uc.sales { --role: #c2410c } .uc.design { --role: #1d4ed8 } .uc.support { --role: #be185d }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .uc.eng { --role: #a5aaff } :root:not([data-theme="light"]) .uc.qa { --role: #5eead4 } :root:not([data-theme="light"]) .uc.pm { --role: #fcd34d } :root:not([data-theme="light"]) .uc.sales { --role: #fdba74 } :root:not([data-theme="light"]) .uc.design { --role: #93c5fd } :root:not([data-theme="light"]) .uc.support { --role: #f9a8d4 } }
+:root[data-theme="dark"] .uc.eng { --role: #a5aaff } :root[data-theme="dark"] .uc.qa { --role: #5eead4 } :root[data-theme="dark"] .uc.pm { --role: #fcd34d } :root[data-theme="dark"] .uc.sales { --role: #fdba74 } :root[data-theme="dark"] .uc.design { --role: #93c5fd } :root[data-theme="dark"] .uc.support { --role: #f9a8d4 }
+/* hero role chips */
+.roles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.roles a { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-size: .82rem; padding: .4rem .8rem .4rem .45rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--muted); }
+.roles a b { font-weight: 700; color: var(--fg); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px; background: var(--tint); }
+.roles a:hover { border-color: var(--accent); color: var(--fg); }
 
 /* how it works */
 .how { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--line); }
@@ -284,7 +287,7 @@ footer .brand { font-size: .95rem; color: var(--fg); }
   <div class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>The Inter<b>vene</b></span></a>
     <div class="nav-links">
-      <a href="#who">Who it's for</a>
+      <a href="#who">Use cases</a>
       <a href="#how">How it works</a>
       <a href="#mcp">MCP</a>
       <a href="#privacy">Privacy</a>
@@ -302,12 +305,15 @@ footer .brand { font-size: .95rem; color: var(--fg); }
       <p class="lede r d2">Mock, patch or replay any API response right in Chrome, or ask your coding agent to do it for you. Build screens before the API exists, reproduce a customer's bug with their exact data, and demo the plan the prospect is buying. No tickets, no staging accounts, and nothing leaves your machine.</p>
       <div class="hero-actions r d3">
         <a class="btn primary" href="https://chromewebstore.google.com/detail/bhjfjnjnpdjkklklicpccmemhkjcghfc">Add to Chrome, it's free</a>
-        <a class="btn" href="#who">See it for your role</a>
+        <a class="btn" href="#who">See the use cases</a>
       </div>
-      <div class="wins r d3">
-        <span>Works on any site, with any framework</span>
-        <span>No backend changes, no proxy, no certificates</span>
-        <span>Open source, on-device, MIT licensed</span>
+      <div class="roles r d3" aria-label="Who uses it">
+        <a href="#uc-sales"><b style="--tint:var(--peach)">Sales</b>demo any plan, any account</a>
+        <a href="#uc-eng"><b style="--tint:var(--lav)">Engineering</b>build before the API exists</a>
+        <a href="#uc-qa"><b style="--tint:var(--mint)">QA</b>reproduce any failure on demand</a>
+        <a href="#uc-pm"><b style="--tint:var(--lemon)">Product</b>see every edge case</a>
+        <a href="#uc-design"><b style="--tint:var(--sky)">Design</b>review with real content</a>
+        <a href="#uc-support"><b style="--tint:var(--rose)">Support</b>replay a customer's bug</a>
       </div>
     </div>
     <div class="stage r d2">
@@ -357,78 +363,65 @@ footer .brand { font-size: .95rem; color: var(--fg); }
 <section id="who">
   <div class="wrap">
     <div class="section-head r">
-      <span class="eyebrow">Who it's for</span>
-      <h2>One tool, six jobs. <em class="serif">The API never has to know.</em></h2>
-      <p class="lede">Everyone who works on a web product eventually needs the app to be in a state it isn't in. Pick your seat.</p>
+      <span class="eyebrow">Use cases</span>
+      <h2>Built for the whole team, <em class="serif">not just the people who write the code.</em></h2>
+      <p class="lede">Sales demos, bug reproductions, empty states, design reviews: every one of these is "I need the app in a state it isn't in." The Intervene gets you there in seconds, with no backend work and nothing leaving your machine.</p>
     </div>
-
-    <div class="tabs r d1" role="tablist" aria-label="Roles">
-      <button class="tab" role="tab" aria-selected="true" aria-controls="p-eng" id="t-eng"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>Engineers</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-qa" id="t-qa"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v6a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg>QA</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-pm" id="t-pm"><svg viewBox="0 0 24 24"><path d="M4 19h16M7 15V9M12 15V5M17 15v-3"/></svg>Product</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-sales" id="t-sales"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>Sales</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-design" id="t-design"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.6 7.6"/></svg>Design</button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="p-support" id="t-support"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>Support</button>
-    </div>
-
-    <div class="persona on r d2" id="p-eng" role="tabpanel" aria-labelledby="t-eng">
-      <div class="persona-copy">
-        <h3>Build the front end before the back end exists.</h3>
-        <p>A collection rule turns a path into a working REST or GraphQL resource with create, read, update and delete that remembers state. Seed it from a spec or a JSON sample, build against it for a week, then flip the scenario off and the real API takes over. Nothing in your code changes.</p>
-        <div class="ask"><small>Ask your agent</small><q>Mock the invoices API from the OpenAPI spec in docs/ with 40 realistic rows, then open the invoices page.</q></div>
-        <div class="uses"><code>collection</code><code>seed from spec</code><code>scenario toggle</code><code>templates</code></div>
-      </div>
-      <div class="paper lav"><img src="assets/people/p-eng.webp" width="880" height="880" loading="lazy" decoding="async" alt="An engineer in a hard hat building a wall of bricks next to a laptop"></div>
-    </div>
-
-    <div class="persona r d2" id="p-qa" role="tabpanel" aria-labelledby="t-qa" hidden>
-      <div class="persona-copy">
-        <h3>Reach the states that are hard to reach.</h3>
-        <p>Third-call failures, timeouts, half-finished payments, a 500 right after a 200. A sequence rule returns the Nth response on the Nth call, so the race condition that shows up once a month shows up on demand. Export the scenario and attach it to the bug: the developer imports it and sees exactly what you saw.</p>
-        <div class="ask"><small>Ask your agent</small><q>Make the payment status poll return pending twice, then failed, and tell me what the page did.</q></div>
-        <div class="uses"><code>sequence</code><code>status override</code><code>delay</code><code>export scenario</code></div>
-      </div>
-      <div class="paper mint"><img src="assets/people/p-qa.webp" width="880" height="880" loading="lazy" decoding="async" alt="A tester with a magnifying glass poking a wobbly stack of boxes"></div>
-    </div>
-
-    <div class="persona r d2" id="p-pm" role="tabpanel" aria-labelledby="t-pm" hidden>
-      <div class="persona-copy">
-        <h3>See the edge cases before your users do.</h3>
-        <p>Zero items, one item, ten thousand items. A name that is 80 characters long. A date in 2031. You do not need a seeded account for each; you need the real UI with a different response behind it. Walk through the flows with the states that matter and take screenshots for the spec.</p>
-        <div class="ask"><small>Ask your agent</small><q>Show me the projects dashboard with zero projects, then with 10,000, and screenshot both.</q></div>
-        <div class="uses"><code>mock</code><code>modify</code><code>templates</code><code>paused hosts</code></div>
-      </div>
-      <div class="paper lemon"><img src="assets/people/p-pm.webp" width="880" height="880" loading="lazy" decoding="async" alt="A product manager scratching their head over a large empty box"></div>
-    </div>
-
-    <div class="persona r d2" id="p-sales" role="tabpanel" aria-labelledby="t-sales" hidden>
-      <div class="persona-copy">
-        <h3>Demo the plan the prospect is actually buying.</h3>
-        <p>Your demo account is on the wrong plan, has the wrong company name and is missing the feature flag that closes the deal. A modify rule patches the real response from your own product: plan, seats, flags, logo. One scenario per prospect, switched on before the call and off after. No staging tickets, no shared demo data drifting.</p>
-        <div class="ask"><small>Ask your agent</small><q>Make this account look like Acme Corp on the Enterprise plan with SSO and audit logs enabled.</q></div>
-        <div class="uses"><code>modify</code><code>json patch</code><code>scenario per prospect</code></div>
-      </div>
-      <div class="paper peach"><img src="assets/people/p-sales.webp" width="880" height="880" loading="lazy" decoding="async" alt="A salesperson presenting a chart that goes up and to the right"></div>
-    </div>
-
-    <div class="persona r d2" id="p-design" role="tabpanel" aria-labelledby="t-design" hidden>
-      <div class="persona-copy">
-        <h3>Review the real screen, not the happy-path mockup.</h3>
-        <p>The design held up with "Jane Doe" and broke with "Dr. Anastasia Konstantinopoulou-Whitfield". Swap names, avatars, currencies and lengths in the live app and see how the layout copes. Slow a response down to three seconds and watch the loading state you specified actually appear.</p>
-        <div class="ask"><small>Ask your agent</small><q>Replace every user name with the longest ones from our test set and remove half the avatars.</q></div>
-        <div class="uses"><code>modify</code><code>delay</code><code>network rules</code></div>
-      </div>
-      <div class="paper sky"><img src="assets/people/p-design.webp" width="880" height="880" loading="lazy" decoding="async" alt="A designer measuring an absurdly long ribbon of paper with a ruler"></div>
-    </div>
-
-    <div class="persona r d2" id="p-support" role="tabpanel" aria-labelledby="t-support" hidden>
-      <div class="persona-copy">
-        <h3>Reproduce a customer's bug with their exact data.</h3>
-        <p>The ticket has a HAR file or a pasted API response. Drop it into a fixed rule and the page renders exactly what the customer saw, in your browser, on your build. No access to their account, no guessing which field was null.</p>
-        <div class="ask"><small>Ask your agent</small><q>Here's the JSON from ticket 4821. Make the orders page return exactly this and tell me what breaks.</q></div>
-        <div class="uses"><code>mock</code><code>request log</code><code>paste from ticket</code></div>
-      </div>
-      <div class="paper rose"><img src="assets/people/p-support.webp" width="880" height="880" loading="lazy" decoding="async" alt="A support agent with a headset holding up a long ticket"></div>
+    <div class="uc-grid">
+      <article class="uc gb sales r" id="uc-sales">
+        <div class="paper peach"><img src="assets/people/p-sales.webp" width="880" height="880" loading="lazy" decoding="async" alt="A salesperson presenting a chart that goes up and to the right"></div>
+        <div class="uc-copy">
+          <span class="role">Sales &amp; solutions</span>
+          <h3>Give live demos of your product on the exact plan the prospect is buying.</h3>
+          <p>Patch the real responses from your own app: company name, plan, seats, feature flags. One scenario per prospect, switched on before the call. No staging tickets, no demo data drifting.</p>
+          <div class="ask"><small>Just ask</small><q>Make this account look like Acme Corp on Enterprise with SSO and audit logs on.</q></div>
+        </div>
+      </article>
+      <article class="uc gb eng r d1" id="uc-eng">
+        <div class="paper lav"><img src="assets/people/p-eng.webp" width="880" height="880" loading="lazy" decoding="async" alt="An engineer in a hard hat building a wall of bricks next to a laptop"></div>
+        <div class="uc-copy">
+          <span class="role">Engineering</span>
+          <h3>Build the front end before the back end exists, and test every scenario the API won't give you.</h3>
+          <p>A collection rule becomes a working REST or GraphQL resource with real create, read, update and delete. Sequences and status overrides reproduce timeouts, 500s and race conditions on demand. Flip the scenario off and the real API is back.</p>
+          <div class="ask"><small>Just ask</small><q>Mock the invoices API from the OpenAPI spec with 40 realistic rows, then make the third save fail.</q></div>
+        </div>
+      </article>
+      <article class="uc gb qa r" id="uc-qa">
+        <div class="paper mint"><img src="assets/people/p-qa.webp" width="880" height="880" loading="lazy" decoding="async" alt="A tester with a magnifying glass poking a wobbly stack of boxes"></div>
+        <div class="uc-copy">
+          <span class="role">QA &amp; testing</span>
+          <h3>Reach the states that are hard to reach, then hand them to a developer as a file.</h3>
+          <p>Third-call failures, half-finished payments, a 500 right after a 200. The bug that shows up once a month shows up on demand. Export the scenario, attach it to the ticket, and the developer sees exactly what you saw.</p>
+          <div class="ask"><small>Just ask</small><q>Make the payment poll return pending twice, then failed, and tell me what the page did.</q></div>
+        </div>
+      </article>
+      <article class="uc gb pm r d1" id="uc-pm">
+        <div class="paper lemon"><img src="assets/people/p-pm.webp" width="880" height="880" loading="lazy" decoding="async" alt="A product manager scratching their head over a large empty box"></div>
+        <div class="uc-copy">
+          <span class="role">Product</span>
+          <h3>See the empty state, the first item and the ten-thousandth before your users do.</h3>
+          <p>You do not need a seeded account for every case; you need the real UI with a different response behind it. Walk the flows with the states that matter and screenshot them for the spec.</p>
+          <div class="ask"><small>Just ask</small><q>Show me the projects dashboard with zero projects, then with 10,000, and screenshot both.</q></div>
+        </div>
+      </article>
+      <article class="uc gb design r" id="uc-design">
+        <div class="paper sky"><img src="assets/people/p-design.webp" width="880" height="880" loading="lazy" decoding="async" alt="A designer measuring an absurdly long ribbon of paper with a ruler"></div>
+        <div class="uc-copy">
+          <span class="role">Design</span>
+          <h3>Review the real screen with real content, not the happy-path mockup.</h3>
+          <p>Swap names, avatars, currencies and lengths in the live app and watch the layout cope. Slow a response to three seconds and see the loading state you specified actually appear.</p>
+          <div class="ask"><small>Just ask</small><q>Replace every user name with the longest ones from our test set and remove half the avatars.</q></div>
+        </div>
+      </article>
+      <article class="uc gb support r d1" id="uc-support">
+        <div class="paper rose"><img src="assets/people/p-support.webp" width="880" height="880" loading="lazy" decoding="async" alt="A support agent with a headset holding up a long ticket"></div>
+        <div class="uc-copy">
+          <span class="role">Support</span>
+          <h3>Reproduce a customer's bug with their exact data, without touching their account.</h3>
+          <p>The ticket has a HAR file or a pasted response. Drop it into a rule and the page renders exactly what the customer saw, in your browser, on your build. No guessing which field was null.</p>
+          <div class="ask"><small>Just ask</small><q>Here's the JSON from ticket 4821. Make the orders page return exactly this and tell me what breaks.</q></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -597,23 +590,6 @@ PATCH /:id · DELETE /:id → <i>204</i></pre></article>
     }, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
     revealables.forEach((el) => io.observe(el));
   } else revealables.forEach((el) => el.classList.add('in'));
-
-  const tabs = Array.from(document.querySelectorAll('.tab'));
-  function select(tab) {
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.hidden = !on; panel.classList.toggle('on', on);
-      if (on) panel.classList.add('in');
-    }
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); select(n); }
-    });
-  });
 
   for (const btn of document.querySelectorAll('.copy')) {
     btn.addEventListener('click', async () => {
