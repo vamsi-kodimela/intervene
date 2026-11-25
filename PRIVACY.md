@@ -66,4 +66,4 @@ extension's single purpose, and not used to determine creditworthiness or for le
 ## Changes and contact
 
 Changes to this policy are published in this repository with a new effective date. Questions and
-concerns: open an issue at https://github.com/vamsi-kodimela/intervene/issues.
+concerns: contact the developer through the Chrome Web Store listing.

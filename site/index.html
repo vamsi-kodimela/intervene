@@ -9,38 +9,31 @@
 <link rel="icon" href="assets/icon-128.png">
 <meta property="og:title" content="The Intervene">
 <meta property="og:description" content="Stop waiting on the backend. Put your app in any state, in seconds.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one 1120px column on a paper-white ground. Hand-drawn ink illustrations sit directly on soft pastel
-   gradient halos (white blended away). Indigo is the single accent; each persona gets its own pastel tint. */
+/* Layout: one 1120px column on plain white, structured with hairlines rather than cards. Ink illustrations are
+   blended onto the page (white knocked out). One accent: indigo. No gradients, no shadows beyond the screenshot. */
 :root {
-  --bg: #fbfbfd; --bg-2: #ffffff; --bg-3: #f1f2f8; --fg: #15171f; --muted: #5b6174; --faint: #8b90a3; --line: rgba(21,23,31,.09); --line-2: rgba(21,23,31,.16);
-  --accent: #4f46e5; --accent-deep: #4338ca; --accent-soft: #e0e7ff; --ink: #15171f;
-  --lav: #e0e7ff; --mint: #ccfbf1; --lemon: #fef3c7; --peach: #ffe4d6; --sky: #dbeafe; --rose: #fce7f3;
-  --ok: #059669; --warn: #b45309; --bad: #e11d48; --code-bg: #15171f; --code-fg: #e6e8f0; --code-muted: #9ba2b6;
-  --glow: rgba(99,102,241,.22); --blend: multiply; --paper: transparent;
-  --grad-btn: linear-gradient(135deg, #6366f1, #4f46e5 60%, #4338ca);
-  --grad-border: linear-gradient(160deg, rgba(79,70,229,.35), rgba(79,70,229,.06) 40%, rgba(13,148,136,.16));
+  --bg: #ffffff; --bg-2: #f7f7f9; --fg: #111318; --muted: #5b6070; --faint: #8a8f9e; --line: #e6e7ec; --line-2: #d4d6de;
+  --accent: #4f46e5; --accent-soft: #eef0ff; --ok: #0f7a5a; --warn: #a15c07; --bad: #c0264b;
+  --code-bg: #111318; --code-fg: #e8e9ee; --code-muted: #9ba0b0;
+  --ink-filter: none; --ink-blend: multiply;
   --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif;
   --body: "Inter", "Segoe UI", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0e1016; --bg-2: #151821; --bg-3: #1c2030; --fg: #eceef5; --muted: #a3a9bd; --faint: #6f768a; --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
-  --accent: #8b90ff; --accent-deep: #6366f1; --accent-soft: rgba(139,144,255,.16); --ink: #eceef5;
-  --lav: rgba(129,140,248,.22); --mint: rgba(45,212,191,.18); --lemon: rgba(251,191,36,.16); --peach: rgba(251,146,60,.16); --sky: rgba(96,165,250,.18); --rose: rgba(244,114,182,.16);
-  --ok: #34d399; --warn: #fbbf24; --bad: #fb7185; --code-bg: #090b11; --code-fg: #e6e8f0; --code-muted: #9ba2b6;
-  --glow: rgba(99,102,241,.3); --blend: normal; --paper: #ffffff;
-  --grad-border: linear-gradient(160deg, rgba(139,144,255,.5), rgba(139,144,255,.08) 40%, rgba(94,234,212,.18));
+  --bg: #0f1116; --bg-2: #151821; --fg: #eceef4; --muted: #a2a7b8; --faint: #6f7488; --line: #23262f; --line-2: #2f3340;
+  --accent: #8b90ff; --accent-soft: rgba(139,144,255,.14); --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+  --code-bg: #090b10; --code-fg: #e8e9ee; --code-muted: #9ba0b0;
+  --ink-filter: invert(1) hue-rotate(180deg); --ink-blend: screen;
   color-scheme: dark;
 } }
 :root[data-theme="dark"] {
-  --bg: #0e1016; --bg-2: #151821; --bg-3: #1c2030; --fg: #eceef5; --muted: #a3a9bd; --faint: #6f768a; --line: rgba(255,255,255,.09); --line-2: rgba(255,255,255,.16);
-  --accent: #8b90ff; --accent-deep: #6366f1; --accent-soft: rgba(139,144,255,.16); --ink: #eceef5;
-  --lav: rgba(129,140,248,.22); --mint: rgba(45,212,191,.18); --lemon: rgba(251,191,36,.16); --peach: rgba(251,146,60,.16); --sky: rgba(96,165,250,.18); --rose: rgba(244,114,182,.16);
-  --ok: #34d399; --warn: #fbbf24; --bad: #fb7185; --code-bg: #090b11; --code-fg: #e6e8f0; --code-muted: #9ba2b6;
-  --glow: rgba(99,102,241,.3); --blend: normal; --paper: #ffffff;
-  --grad-border: linear-gradient(160deg, rgba(139,144,255,.5), rgba(139,144,255,.08) 40%, rgba(94,234,212,.18));
+  --bg: #0f1116; --bg-2: #151821; --fg: #eceef4; --muted: #a2a7b8; --faint: #6f7488; --line: #23262f; --line-2: #2f3340;
+  --accent: #8b90ff; --accent-soft: rgba(139,144,255,.14); --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+  --code-bg: #090b10; --code-fg: #e8e9ee; --code-muted: #9ba0b0;
+  --ink-filter: invert(1) hue-rotate(180deg); --ink-blend: screen;
   color-scheme: dark;
 }
 
@@ -58,34 +51,23 @@ h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.01em; }
 p { margin: 0; }
 em.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--accent); }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-.eyebrow::before { content: ""; width: 18px; height: 3px; border-radius: 3px; background: var(--grad-btn); }
+.eyebrow { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 .muted { color: var(--muted); }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 36rem; }
-section { padding-block: clamp(3.5rem, 8vw, 7rem); position: relative; }
-.section-head { display: grid; gap: .9rem; max-width: 44rem; margin-bottom: 2.75rem; justify-items: start; min-width: 0; }
-
-/* surfaces */
-.gb { border: 1px solid transparent; background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, var(--grad-border) border-box; }
-.paper { position: relative; border-radius: 28px; overflow: hidden; background: var(--paper); }
-.paper::before { content: ""; position: absolute; inset: 0; background: var(--tint-bg); }
-.paper img { position: relative; width: 100%; height: auto; mix-blend-mode: var(--blend); }
-.paper.lav { --tint-bg: radial-gradient(120% 100% at 25% 15%, var(--lav), transparent 65%), radial-gradient(90% 80% at 95% 100%, var(--mint), transparent 60%); }
-.paper.mint { --tint-bg: radial-gradient(120% 100% at 25% 15%, var(--mint), transparent 65%), radial-gradient(90% 80% at 95% 100%, var(--sky), transparent 60%); }
-.paper.lemon { --tint-bg: radial-gradient(120% 100% at 25% 15%, var(--lemon), transparent 65%), radial-gradient(90% 80% at 95% 100%, var(--peach), transparent 60%); }
-.paper.peach { --tint-bg: radial-gradient(120% 100% at 25% 15%, var(--peach), transparent 65%), radial-gradient(90% 80% at 95% 100%, var(--lav), transparent 60%); }
-.paper.sky { --tint-bg: radial-gradient(120% 100% at 25% 15%, var(--sky), transparent 65%), radial-gradient(90% 80% at 95% 100%, var(--lemon), transparent 60%); }
-.paper.rose { --tint-bg: radial-gradient(120% 100% at 25% 15%, var(--rose), transparent 65%), radial-gradient(90% 80% at 95% 100%, var(--lav), transparent 60%); }
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); position: relative; }
+.section-head { display: grid; gap: .9rem; max-width: 44rem; margin-bottom: 2.75rem; min-width: 0; }
+.hr { border-top: 1px solid var(--line); }
+.ink { width: 100%; height: auto; filter: var(--ink-filter); mix-blend-mode: var(--ink-blend); }
 
 /* reveal: visible at rest, settles in on scroll */
-.r { opacity: .6; transform: translateY(14px); }
+.r { opacity: .6; transform: translateY(12px); }
 .js .r.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: no-preference) { .js .r { transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); } .js .r.d1 { transition-delay: .08s } .js .r.d2 { transition-delay: .16s } .js .r.d3 { transition-delay: .24s } }
 @media (prefers-reduced-motion: reduce) { .r { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 
 /* nav */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; text-decoration: none; font-family: var(--display); font-size: 1.05rem; }
 .brand svg { width: 28px; height: 28px; }
@@ -96,99 +78,79 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.25rem; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: .95rem; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--fg); cursor: pointer; font-family: var(--body); line-height: 1.2; }
-.btn.primary { background: var(--grad-btn); border-color: transparent; color: #fff; box-shadow: 0 10px 30px var(--glow), inset 0 1px 0 rgba(255,255,255,.2); }
-.btn.primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.25rem; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: .95rem; border: 1px solid var(--line-2); background: var(--bg); color: var(--fg); cursor: pointer; font-family: var(--body); line-height: 1.2; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { filter: brightness(.95); }
+.btn:hover { border-color: var(--fg); }
 .btn:focus-visible, .copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.btn.small { padding: .55rem .9rem; font-size: .85rem; border-radius: 10px; }
-.cmd { display: inline-flex; align-items: center; gap: .6rem; background: var(--code-bg); color: var(--code-fg); border-radius: 14px; padding: .6rem .6rem .6rem 1rem; font-family: var(--mono); font-size: .86rem; max-width: 100%; min-width: 0; }
+.btn.small { padding: .55rem .9rem; font-size: .85rem; border-radius: 8px; }
+.cmd { display: inline-flex; align-items: center; gap: .6rem; background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: .6rem .6rem .6rem 1rem; font-family: var(--mono); font-size: .86rem; max-width: 100%; min-width: 0; }
 .cmd code { overflow-x: auto; white-space: nowrap; min-width: 0; flex: 1 1 auto; scrollbar-width: thin; }
 .cmd .muted { color: var(--code-muted); user-select: none; }
-.step .cmd, .card .cmd { display: flex; }
-.step > div, .mcp-copy, .persona-copy, .hero-copy { min-width: 0; }
-.copy { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: var(--code-fg); border-radius: 9px; padding: .34rem .65rem; font: 600 .74rem var(--body); cursor: pointer; flex: none; }
+.step .cmd, .col .cmd { display: flex; }
+.step > div, .mcp-copy, .hero-copy, .uc-copy { min-width: 0; }
+.copy { border: 1px solid rgba(255,255,255,.2); background: transparent; color: var(--code-fg); border-radius: 7px; padding: .34rem .65rem; font: 600 .74rem var(--body); cursor: pointer; flex: none; }
 .copy[data-done="1"] { color: #34d399; border-color: #34d399; }
 
 /* hero */
-.hero { position: relative; overflow: hidden; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 7vw, 5.5rem)); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; z-index: 0; pointer-events: none; opacity: .9;
-  background: radial-gradient(42% 55% at 78% 40%, var(--lav), transparent 70%), radial-gradient(30% 40% at 92% 80%, var(--mint), transparent 70%), radial-gradient(26% 36% at 62% 85%, var(--peach), transparent 70%); filter: blur(30px); }
-.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); gap: 3rem; align-items: center; }
-@media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } }
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 7vw, 5.5rem)); padding-bottom: clamp(2rem, 5vw, 4rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr); gap: 2.5rem; align-items: center; }
+@media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } .hero .ink { max-width: 440px; margin: 0 auto; } }
 .hero-copy { display: grid; gap: 1.5rem; justify-items: start; max-width: 40rem; }
 .hero .lede { max-width: 34rem; font-size: 1.15rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-.pill { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--line-2); border-radius: 999px; padding: .35rem .85rem .35rem .4rem; font-size: .8rem; color: var(--muted); background: var(--bg-2); }
-.pill b { background: var(--grad-btn); color: #fff; font-weight: 600; border-radius: 999px; padding: .18rem .6rem; font-size: .7rem; letter-spacing: .05em; }
-.wins { display: grid; gap: .55rem; font-size: .95rem; color: var(--muted); }
-.wins span { display: inline-flex; align-items: center; gap: .6rem; }
-.wins span::before { content: "✓"; width: 1.3rem; height: 1.3rem; border-radius: 50%; display: inline-grid; place-items: center; font-size: .7rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); }
-.stage { position: relative; min-width: 0; }
-.stage .paper { max-width: 520px; margin: 0 auto; }
-.chip { position: absolute; display: inline-flex; align-items: center; gap: .5rem; padding: .5rem .8rem; border-radius: 12px; font: 500 .76rem var(--mono); background: var(--bg-2); color: var(--fg); border: 1px solid var(--line-2); box-shadow: 0 14px 40px rgba(21,23,31,.12); white-space: nowrap; }
-.chip i { font-style: normal; font-weight: 600; font-size: .66rem; letter-spacing: .06em; padding: .15rem .45rem; border-radius: 6px; }
-.chip.c1 { left: -2%; top: 16%; } .chip.c1 i { background: #d1fae5; color: #047857; }
-.chip.c2 { right: -3%; top: 44%; } .chip.c2 i { background: #fef3c7; color: #92400e; }
-.chip.c3 { left: 6%; bottom: 10%; } .chip.c3 i { background: var(--accent-soft); color: var(--accent); }
-@media (max-width: 560px) { .chip { font-size: .68rem; } .chip.c1 { left: 0 } .chip.c2 { right: 0 } }
-@media (prefers-reduced-motion: no-preference) {
-  .chip { animation: bob 6s ease-in-out infinite; } .chip.c2 { animation-delay: -2s } .chip.c3 { animation-delay: -4s }
-  @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
-}
+.pill { display: inline-flex; align-items: center; gap: .55rem; font-size: .82rem; color: var(--muted); }
+.pill b { color: var(--accent); font-weight: 700; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+.roles { display: flex; flex-wrap: wrap; gap: .4rem .5rem; }
+.roles a { display: inline-flex; align-items: center; gap: .45rem; text-decoration: none; font-size: .84rem; padding: .4rem .75rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+.roles a b { font-weight: 700; color: var(--fg); }
+.roles a:hover { border-color: var(--accent); color: var(--fg); }
 
-/* asks marquee */
-.asks { position: relative; overflow: hidden; padding-block: 1.1rem; border-block: 1px solid var(--line); background: var(--bg-2); }
-.asks::before, .asks::after { content: ""; position: absolute; top: 0; bottom: 0; width: 14%; z-index: 1; pointer-events: none; }
-.asks::before { left: 0; background: linear-gradient(90deg, var(--bg-2), transparent); }
-.asks::after { right: 0; background: linear-gradient(270deg, var(--bg-2), transparent); }
-.track { display: flex; gap: .75rem; width: max-content; }
-.track span { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1rem; font-size: .88rem; color: var(--muted); white-space: nowrap; background: var(--bg); }
+/* asks */
+.asks { position: relative; overflow: hidden; padding-block: 1rem; border-block: 1px solid var(--line); }
+.asks::before, .asks::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; z-index: 1; pointer-events: none; }
+.asks::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.asks::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+.track { display: flex; gap: .6rem; width: max-content; }
+.track span { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-size: .86rem; color: var(--muted); white-space: nowrap; }
 .track span::before { content: "›"; color: var(--accent); font-weight: 700; }
-@media (prefers-reduced-motion: no-preference) { .track { animation: slide 52s linear infinite; } .asks:hover .track { animation-play-state: paused; } @keyframes slide { to { transform: translateX(-50%); } } }
+@media (prefers-reduced-motion: no-preference) { .track { animation: slide 56s linear infinite; } .asks:hover .track { animation-play-state: paused; } @keyframes slide { to { transform: translateX(-50%); } } }
 @media (prefers-reduced-motion: reduce) { .track { flex-wrap: wrap; width: auto; } .track .dup { display: none; } }
 
 /* benefits */
-.benefits .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-.benefit { border-radius: 22px; padding: 1.5rem; display: grid; gap: .6rem; align-content: start; position: relative; overflow: hidden; }
-.benefit::before { content: ""; position: absolute; right: -30px; top: -30px; width: 120px; height: 120px; border-radius: 50%; background: var(--tint); filter: blur(10px); }
-.benefit.b1 { --tint: var(--lav) } .benefit.b2 { --tint: var(--mint) } .benefit.b3 { --tint: var(--peach) }
+.benefits .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+@media (max-width: 760px) { .benefits .grid { grid-template-columns: 1fr; gap: 1.75rem; } }
+.benefit { display: grid; gap: .5rem; align-content: start; padding-top: 1.25rem; border-top: 2px solid var(--fg); }
 .benefit .big { font-family: var(--display); font-weight: 800; font-size: 2.2rem; letter-spacing: -.03em; line-height: 1; }
 .benefit .big em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); }
-.benefit p { color: var(--muted); font-size: .95rem; position: relative; }
+.benefit p { color: var(--muted); font-size: .95rem; }
 
 /* use cases */
-.uc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-@media (max-width: 900px) { .uc-grid { grid-template-columns: 1fr; } }
-.uc { border-radius: 26px; padding: 1.5rem; display: grid; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 1.4rem; align-items: center; scroll-margin-top: 80px; }
-@media (max-width: 560px) { .uc { grid-template-columns: 1fr; } .uc .paper { max-width: 300px; } }
-.uc .paper { aspect-ratio: 1; border-radius: 20px; }
-.uc-copy { display: grid; gap: .7rem; min-width: 0; }
-.uc .role { display: inline-flex; align-items: center; gap: .45rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--role); }
-.uc .role::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--role); }
-.uc h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.14; }
-.uc p { color: var(--muted); font-size: .94rem; }
-.uc .ask { border-left: 3px solid var(--role); padding: .2rem 0 .2rem .9rem; display: grid; gap: .15rem; }
-.uc .ask small { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
-.uc .ask q { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.3; quotes: "\201C" "\201D"; }
-.uc.eng { --role: #4f46e5 } .uc.qa { --role: #0d9488 } .uc.pm { --role: #b45309 } .uc.sales { --role: #c2410c } .uc.design { --role: #1d4ed8 } .uc.support { --role: #be185d }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .uc.eng { --role: #a5aaff } :root:not([data-theme="light"]) .uc.qa { --role: #5eead4 } :root:not([data-theme="light"]) .uc.pm { --role: #fcd34d } :root:not([data-theme="light"]) .uc.sales { --role: #fdba74 } :root:not([data-theme="light"]) .uc.design { --role: #93c5fd } :root:not([data-theme="light"]) .uc.support { --role: #f9a8d4 } }
-:root[data-theme="dark"] .uc.eng { --role: #a5aaff } :root[data-theme="dark"] .uc.qa { --role: #5eead4 } :root[data-theme="dark"] .uc.pm { --role: #fcd34d } :root[data-theme="dark"] .uc.sales { --role: #fdba74 } :root[data-theme="dark"] .uc.design { --role: #93c5fd } :root[data-theme="dark"] .uc.support { --role: #f9a8d4 }
-/* hero role chips */
-.roles { display: flex; flex-wrap: wrap; gap: .5rem; }
-.roles a { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-size: .82rem; padding: .4rem .8rem .4rem .45rem; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--muted); }
-.roles a b { font-weight: 700; color: var(--fg); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px; background: var(--tint); }
-.roles a:hover { border-color: var(--accent); color: var(--fg); }
+.uc-list { display: grid; }
+.uc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: clamp(2rem, 4vw, 3.25rem); border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+.uc:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.uc:nth-child(even) .uc-art { order: 2; }
+@media (max-width: 760px) { .uc, .uc:nth-child(even) { grid-template-columns: 1fr; } .uc:nth-child(even) .uc-art { order: 0; } .uc-art { max-width: 320px; } }
+.uc-art { aspect-ratio: 1; transform: scale(1.22); }
+.hero .ink { transform: scale(1.12); }
+.mcp-visual .ink, .privacy .ink { transform: scale(1.15); }
+.uc-copy { display: grid; gap: .8rem; }
+.uc .role { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.uc h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
+.uc p { color: var(--muted); }
+.ask { border-left: 2px solid var(--accent); padding: .2rem 0 .2rem 1rem; display: grid; gap: .15rem; }
+.ask small { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+.ask q { font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.3; quotes: "\201C" "\201D"; }
 
 /* how it works */
-.how { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--line); }
-.flow { width: 100%; margin: 0 0 3rem; padding: 1.5rem; border-radius: 24px; }
+.flow { width: 100%; margin: 0 0 3rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 16px; }
 .flow svg { width: 100%; height: auto; overflow: visible; }
 .flow .lbl { font: 500 12px var(--mono); fill: var(--muted); } .flow .lbl.strong { fill: var(--fg); }
-.flow .box { fill: var(--bg-3); stroke: var(--line-2); } .flow .box.dim { opacity: .55; }
+.flow .box { fill: var(--bg-2); stroke: var(--line-2); } .flow .box.dim { opacity: .55; }
 .flow .wire { fill: none; stroke: var(--line-2); stroke-width: 2; } .flow .wire.live { stroke: var(--accent); }
 .flow .json { font: 11.5px var(--mono); fill: var(--muted); } .flow .json .k { fill: var(--accent); } .flow .json .s { fill: var(--ok); } .flow .json .n { fill: var(--warn); }
-.flow .dot { fill: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); } .flow .dot.ghost { fill: var(--faint); filter: none; opacity: .7; }
-.flow .chip2 { fill: var(--bg-2); stroke: var(--line-2); } .flow .chipt { font: 600 10.5px var(--mono); fill: var(--ok); letter-spacing: .06em; }
+.flow .dot { fill: var(--accent); } .flow .dot.ghost { fill: var(--faint); opacity: .7; }
+.flow .chip2 { fill: var(--bg); stroke: var(--line-2); } .flow .chipt { font: 600 10.5px var(--mono); fill: var(--ok); letter-spacing: .06em; }
 @media (prefers-reduced-motion: no-preference) {
   .flow .dot.a { offset-path: path("M60 150 H330 L420 90 H640"); animation: travel 3.6s cubic-bezier(.45,0,.3,1) infinite; }
   .flow .dot.b { offset-path: path("M60 150 H330 L420 90 H640"); animation: travel 3.6s cubic-bezier(.45,0,.3,1) 1.8s infinite; }
@@ -204,68 +166,66 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .step { display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; }
 .step::before { counter-increment: s; content: counter(s, decimal-leading-zero); font: 600 .78rem var(--mono); color: var(--accent); padding-top: .35rem; letter-spacing: .06em; }
 .step h3 { margin-bottom: .3rem; } .step p { color: var(--muted); }
-.frame { position: relative; display: grid; justify-items: center; }
-.frame img { width: min(100%, 380px); border-radius: 18px; border: 1px solid var(--line-2); box-shadow: 0 40px 100px rgba(21,23,31,.18); }
-.frame .glow { position: absolute; inset: 5% 10%; background: conic-gradient(from 200deg at 50% 50%, var(--lav), transparent 30%, var(--mint) 55%, transparent 75%, var(--peach)); filter: blur(50px); z-index: -1; }
+.frame { display: grid; justify-items: center; }
+.frame img { width: min(100%, 380px); border-radius: 14px; border: 1px solid var(--line-2); }
 
-/* bento */
-.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
-.cell { border-radius: 22px; padding: 1.4rem; display: grid; gap: .7rem; align-content: start; min-width: 0; position: relative; overflow: hidden; }
-.cell.c3 { grid-column: span 3; } .cell.c2 { grid-column: span 2; }
-@media (max-width: 900px) { .cell.c3, .cell.c2 { grid-column: span 6; } }
-.cell .tag { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: .26rem .65rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); justify-self: start; }
-.cell p { color: var(--muted); font-size: .95rem; }
-.cell pre { margin: .4rem 0 0; background: var(--code-bg); color: var(--code-muted); border-radius: 14px; padding: .9rem 1rem; font-size: .76rem; line-height: 1.55; overflow-x: auto; }
-.cell pre b { color: var(--code-fg); font-weight: 500; } .cell pre i { color: #34d399; font-style: normal; } .cell pre u { color: #a5aaff; text-decoration: none; }
-.cell code.inl { font-size: .82rem; background: var(--bg-3); padding: .1rem .35rem; border-radius: 5px; color: var(--fg); }
-.seq { display: grid; gap: .5rem; margin-top: .3rem; }
-.seq div { display: grid; grid-template-columns: 2rem 1fr auto; gap: .6rem; align-items: center; font: .8rem var(--mono); color: var(--muted); }
+/* rules */
+.rules .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; }
+@media (max-width: 900px) { .rules .grid { grid-template-columns: 1fr; } }
+.rule { display: grid; gap: .6rem; align-content: start; padding-block: 1.5rem; border-top: 1px solid var(--line); min-width: 0; }
+.rule .tag { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.rule p { color: var(--muted); font-size: .95rem; }
+.rule pre { margin: .3rem 0 0; background: var(--code-bg); color: var(--code-muted); border-radius: 10px; padding: .85rem 1rem; font-size: .76rem; line-height: 1.55; overflow-x: auto; }
+.rule pre b { color: var(--code-fg); font-weight: 500; } .rule pre i { color: #34d399; font-style: normal; } .rule pre u { color: #a5aaff; text-decoration: none; }
+.rule code.inl { font-size: .82rem; background: var(--bg-2); padding: .1rem .35rem; border-radius: 5px; color: var(--fg); }
+.seq { display: grid; gap: .45rem; margin-top: .3rem; }
+.seq div { display: grid; grid-template-columns: 2rem 1fr auto; gap: .6rem; align-items: center; font: .78rem var(--mono); color: var(--muted); }
 .seq div span:first-child { color: var(--faint); }
-.seq .st { padding: .15rem .55rem; border-radius: 999px; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
-.seq .st.p { background: var(--lemon); color: var(--warn); } .seq .st.c { background: var(--mint); color: var(--ok); }
+.seq .st { padding: .12rem .5rem; border-radius: 999px; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; border: 1px solid currentColor; }
+.seq .st.p { color: var(--warn); } .seq .st.c { color: var(--ok); }
 .scen { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .3rem; }
-.scen span { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line-2); border-radius: 999px; padding: .35rem .75rem; font-size: .82rem; }
-.scen span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
-.scen span.on { border-color: var(--accent); color: var(--fg); } .scen span.on::before { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.scen span { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--line-2); border-radius: 999px; padding: .3rem .7rem; font-size: .8rem; color: var(--muted); }
+.scen span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.scen span.on { border-color: var(--fg); color: var(--fg); } .scen span.on::before { background: var(--ok); }
 
 /* mcp */
-.mcp::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(50% 60% at 15% 30%, var(--lav), transparent 70%), radial-gradient(40% 50% at 90% 85%, var(--mint), transparent 70%); filter: blur(30px); opacity: .8; }
-.mcp .wrap { position: relative; z-index: 1; }
 .mcp .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
 @media (max-width: 900px) { .mcp .grid { grid-template-columns: 1fr; } }
 .mcp-copy { display: grid; gap: 1.2rem; }
 .mcp-copy .steps { gap: 1rem; margin-top: .4rem; }
 .mcp-copy .cmd { margin-top: .5rem; font-size: .8rem; }
-.mcp-visual { display: grid; gap: 1rem; }
-.mcp-visual .paper { max-width: 360px; justify-self: end; aspect-ratio: 1; }
-.transcript { border-radius: 22px; padding: 1.25rem 1.35rem; font-family: var(--mono); font-size: .8rem; line-height: 1.65; display: grid; gap: 1rem; overflow-x: auto; position: relative; background: var(--code-bg); color: var(--code-muted); box-shadow: 0 40px 100px rgba(21,23,31,.25); }
-.transcript::before { content: "claude code · the-intervene"; display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #6f768a; margin-bottom: .2rem; }
+.mcp-visual { display: grid; gap: .5rem; }
+.mcp-visual .ink { max-width: 360px; justify-self: end; }
+@media (max-width: 900px) { .mcp-visual .ink { justify-self: center; } }
+.transcript { border-radius: 14px; padding: 1.2rem 1.3rem; font-family: var(--mono); font-size: .8rem; line-height: 1.65; display: grid; gap: 1rem; overflow-x: auto; background: var(--code-bg); color: var(--code-muted); }
+.transcript::before { content: "claude code · the-intervene"; display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: #6f7488; margin-bottom: .2rem; }
 .transcript .u { color: var(--code-fg); font-family: var(--body); font-size: .92rem; }
 .transcript .u::before { content: "› "; color: #a5aaff; font-family: var(--mono); }
 .transcript .t { padding-left: 1rem; border-left: 2px solid rgba(255,255,255,.14); display: grid; gap: .2rem; }
 .transcript .t b { color: #34d399; font-weight: 500; } .transcript .t i { color: #fbbf24; font-style: normal; }
 
 /* privacy */
-.privacy { background: var(--bg-2); border-block: 1px solid var(--line); }
+.privacy { border-block: 1px solid var(--line); background: var(--bg-2); }
 .privacy .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
-@media (max-width: 860px) { .privacy .grid { grid-template-columns: 1fr; } .privacy .paper { max-width: 420px; } }
-.privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .9rem; }
+@media (max-width: 860px) { .privacy .grid { grid-template-columns: 1fr; } .privacy .ink { max-width: 360px; margin: 0 auto; } }
+.privacy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .85rem; }
 .privacy li { display: grid; grid-template-columns: 1.4rem 1fr; gap: .6rem; color: var(--muted); }
 .privacy li::before { content: "✓"; color: var(--ok); font-weight: 700; }
 
 /* install */
-.install .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-.install .card { border-radius: 22px; padding: 1.5rem; display: grid; gap: .7rem; align-content: start; min-width: 0; }
-.install .card .n { font: 600 .74rem var(--mono); letter-spacing: .08em; color: var(--accent); }
-.install .card p { color: var(--muted); font-size: .95rem; }
-.install .card .cmd { font-size: .78rem; }
-.install .card .btn { justify-self: start; }
+.install .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+@media (max-width: 860px) { .install .cols { grid-template-columns: 1fr; gap: 1.75rem; } }
+.col { display: grid; gap: .7rem; align-content: start; min-width: 0; padding-top: 1.25rem; border-top: 2px solid var(--fg); }
+.col .n { font: 600 .74rem var(--mono); letter-spacing: .08em; color: var(--accent); }
+.col p { color: var(--muted); font-size: .95rem; }
+.col .cmd { font-size: .78rem; }
+.col .btn { justify-self: start; }
 
-footer { border-top: 1px solid var(--line); padding-block: 2.2rem; font-size: .88rem; color: var(--muted); position: relative; }
+footer { border-top: 1px solid var(--line); padding-block: 2rem; font-size: .88rem; color: var(--muted); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
 footer a { color: var(--muted); }
 footer .brand { font-size: .95rem; color: var(--fg); }
-@media (prefers-reduced-motion: no-preference) { .btn, .copy { transition: filter .15s, color .15s, border-color .15s, transform .15s; } }
+@media (prefers-reduced-motion: no-preference) { .btn, .copy { transition: filter .15s, color .15s, border-color .15s; } }
 </style>
 </head>
 <body>
@@ -291,7 +251,6 @@ footer .brand { font-size: .95rem; color: var(--fg); }
       <a href="#how">How it works</a>
       <a href="#mcp">MCP</a>
       <a href="#privacy">Privacy</a>
-      <a href="https://github.com/vamsi-kodimela/intervene">GitHub</a>
       <a class="btn primary small" href="https://chromewebstore.google.com/detail/bhjfjnjnpdjkklklicpccmemhkjcghfc">Add to Chrome</a>
     </div>
   </div>
@@ -300,7 +259,7 @@ footer .brand { font-size: .95rem; color: var(--fg); }
 <header class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="pill r"><b>NEW</b> Works with Claude Code, Cursor and any MCP client</span>
+      <span class="pill r"><b>New</b> Works with Claude Code, Cursor and any MCP client</span>
       <h1 class="r d1">Stop waiting on the backend.<br><em class="serif">Put your app in any state, in seconds.</em></h1>
       <p class="lede r d2">Mock, patch or replay any API response right in Chrome, or ask your coding agent to do it for you. Build screens before the API exists, reproduce a customer's bug with their exact data, and demo the plan the prospect is buying. No tickets, no staging accounts, and nothing leaves your machine.</p>
       <div class="hero-actions r d3">
@@ -308,20 +267,15 @@ footer .brand { font-size: .95rem; color: var(--fg); }
         <a class="btn" href="#who">See the use cases</a>
       </div>
       <div class="roles r d3" aria-label="Who uses it">
-        <a href="#uc-sales"><b style="--tint:var(--peach)">Sales</b>demo any plan, any account</a>
-        <a href="#uc-eng"><b style="--tint:var(--lav)">Engineering</b>build before the API exists</a>
-        <a href="#uc-qa"><b style="--tint:var(--mint)">QA</b>reproduce any failure on demand</a>
-        <a href="#uc-pm"><b style="--tint:var(--lemon)">Product</b>see every edge case</a>
-        <a href="#uc-design"><b style="--tint:var(--sky)">Design</b>review with real content</a>
-        <a href="#uc-support"><b style="--tint:var(--rose)">Support</b>replay a customer's bug</a>
+        <a href="#uc-sales"><b>Sales</b> demo any plan, any account</a>
+        <a href="#uc-eng"><b>Engineering</b> build before the API exists</a>
+        <a href="#uc-qa"><b>QA</b> reproduce any failure on demand</a>
+        <a href="#uc-pm"><b>Product</b> see every edge case</a>
+        <a href="#uc-design"><b>Design</b> review with real content</a>
+        <a href="#uc-support"><b>Support</b> replay a customer's bug</a>
       </div>
     </div>
-    <div class="stage r d2">
-      <div class="paper lav"><img src="assets/people/hero.webp" width="880" height="880" alt="A relaxed person with a laptop redirecting a stream of envelopes with one hand" fetchpriority="high"></div>
-      <span class="chip c1"><i>MOCK 200</i>GET /api/orders → empty state</span>
-      <span class="chip c2"><i>MODIFIED</i>plan: "enterprise"</span>
-      <span class="chip c3"><i>SEQ #3</i>status: "captured"</span>
-    </div>
+    <img class="ink r d2" src="assets/ink/hero.webp" width="1024" height="1024" alt="A relaxed person with a laptop redirecting a stream of envelopes with one hand" fetchpriority="high">
   </div>
 </header>
 
@@ -353,23 +307,23 @@ footer .brand { font-size: .95rem; color: var(--fg); }
 <section class="benefits">
   <div class="wrap">
     <div class="grid">
-      <div class="benefit gb r"><div class="big">Days <em>→ seconds</em></div><h3>Reach any state on demand</h3><p>Empty, erroring, enterprise, 10,000 rows. No seeded accounts, no waiting for a backend change, no "can you put my user in that state?".</p></div>
-      <div class="benefit gb r d1"><div class="big">0 <em>backend changes</em></div><h3>Your app never knows</h3><p>Requests are answered before they leave the page. Your code, your build, your auth: all untouched. Flip a scenario off and the real API is back.</p></div>
-      <div class="benefit gb r d2"><div class="big">1 <em>sentence</em></div><h3>Or just ask your agent</h3><p>A local MCP server lets Claude Code, Cursor or any agent read the traffic, create the mocks, verify them and clean up. You describe the state, it builds it.</p></div>
+      <div class="benefit r"><div class="big">Days <em>→ seconds</em></div><h3>Reach any state on demand</h3><p>Empty, erroring, enterprise, 10,000 rows. No seeded accounts, no waiting for a backend change, no "can you put my user in that state?".</p></div>
+      <div class="benefit r d1"><div class="big">0 <em>backend changes</em></div><h3>Your app never knows</h3><p>Requests are answered before they leave the page. Your code, your build, your auth: all untouched. Flip a scenario off and the real API is back.</p></div>
+      <div class="benefit r d2"><div class="big">1 <em>sentence</em></div><h3>Or just ask your agent</h3><p>A local MCP server lets Claude Code, Cursor or any agent read the traffic, create the mocks, verify them and clean up. You describe the state, it builds it.</p></div>
     </div>
   </div>
 </section>
 
-<section id="who">
+<section id="who" class="hr">
   <div class="wrap">
     <div class="section-head r">
       <span class="eyebrow">Use cases</span>
       <h2>Built for the whole team, <em class="serif">not just the people who write the code.</em></h2>
       <p class="lede">Sales demos, bug reproductions, empty states, design reviews: every one of these is "I need the app in a state it isn't in." The Intervene gets you there in seconds, with no backend work and nothing leaving your machine.</p>
     </div>
-    <div class="uc-grid">
-      <article class="uc gb sales r" id="uc-sales">
-        <div class="paper peach"><img src="assets/people/p-sales.webp" width="880" height="880" loading="lazy" decoding="async" alt="A salesperson presenting a chart that goes up and to the right"></div>
+    <div class="uc-list">
+      <article class="uc r" id="uc-sales">
+        <img class="ink uc-art" src="assets/ink/sales.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A salesperson presenting a chart that goes up and to the right">
         <div class="uc-copy">
           <span class="role">Sales &amp; solutions</span>
           <h3>Give live demos of your product on the exact plan the prospect is buying.</h3>
@@ -377,8 +331,8 @@ footer .brand { font-size: .95rem; color: var(--fg); }
           <div class="ask"><small>Just ask</small><q>Make this account look like Acme Corp on Enterprise with SSO and audit logs on.</q></div>
         </div>
       </article>
-      <article class="uc gb eng r d1" id="uc-eng">
-        <div class="paper lav"><img src="assets/people/p-eng.webp" width="880" height="880" loading="lazy" decoding="async" alt="An engineer in a hard hat building a wall of bricks next to a laptop"></div>
+      <article class="uc r" id="uc-eng">
+        <img class="ink uc-art" src="assets/ink/eng.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="An engineer in a hard hat laying bricks next to a laptop">
         <div class="uc-copy">
           <span class="role">Engineering</span>
           <h3>Build the front end before the back end exists, and test every scenario the API won't give you.</h3>
@@ -386,8 +340,8 @@ footer .brand { font-size: .95rem; color: var(--fg); }
           <div class="ask"><small>Just ask</small><q>Mock the invoices API from the OpenAPI spec with 40 realistic rows, then make the third save fail.</q></div>
         </div>
       </article>
-      <article class="uc gb qa r" id="uc-qa">
-        <div class="paper mint"><img src="assets/people/p-qa.webp" width="880" height="880" loading="lazy" decoding="async" alt="A tester with a magnifying glass poking a wobbly stack of boxes"></div>
+      <article class="uc r" id="uc-qa">
+        <img class="ink uc-art" src="assets/ink/qa.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A tester with a magnifying glass toppling a stack of boxes">
         <div class="uc-copy">
           <span class="role">QA &amp; testing</span>
           <h3>Reach the states that are hard to reach, then hand them to a developer as a file.</h3>
@@ -395,8 +349,8 @@ footer .brand { font-size: .95rem; color: var(--fg); }
           <div class="ask"><small>Just ask</small><q>Make the payment poll return pending twice, then failed, and tell me what the page did.</q></div>
         </div>
       </article>
-      <article class="uc gb pm r d1" id="uc-pm">
-        <div class="paper lemon"><img src="assets/people/p-pm.webp" width="880" height="880" loading="lazy" decoding="async" alt="A product manager scratching their head over a large empty box"></div>
+      <article class="uc r" id="uc-pm">
+        <img class="ink uc-art" src="assets/ink/pm.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A product manager scratching their head over an empty box">
         <div class="uc-copy">
           <span class="role">Product</span>
           <h3>See the empty state, the first item and the ten-thousandth before your users do.</h3>
@@ -404,8 +358,8 @@ footer .brand { font-size: .95rem; color: var(--fg); }
           <div class="ask"><small>Just ask</small><q>Show me the projects dashboard with zero projects, then with 10,000, and screenshot both.</q></div>
         </div>
       </article>
-      <article class="uc gb design r" id="uc-design">
-        <div class="paper sky"><img src="assets/people/p-design.webp" width="880" height="880" loading="lazy" decoding="async" alt="A designer measuring an absurdly long ribbon of paper with a ruler"></div>
+      <article class="uc r" id="uc-design">
+        <img class="ink uc-art" src="assets/ink/design.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A designer measuring an endless ribbon of paper that spills out of a phone">
         <div class="uc-copy">
           <span class="role">Design</span>
           <h3>Review the real screen with real content, not the happy-path mockup.</h3>
@@ -413,8 +367,8 @@ footer .brand { font-size: .95rem; color: var(--fg); }
           <div class="ask"><small>Just ask</small><q>Replace every user name with the longest ones from our test set and remove half the avatars.</q></div>
         </div>
       </article>
-      <article class="uc gb support r d1" id="uc-support">
-        <div class="paper rose"><img src="assets/people/p-support.webp" width="880" height="880" loading="lazy" decoding="async" alt="A support agent with a headset holding up a long ticket"></div>
+      <article class="uc r" id="uc-support">
+        <img class="ink uc-art" src="assets/ink/support.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A support agent with a headset holding up a long ticket">
         <div class="uc-copy">
           <span class="role">Support</span>
           <h3>Reproduce a customer's bug with their exact data, without touching their account.</h3>
@@ -426,13 +380,13 @@ footer .brand { font-size: .95rem; color: var(--fg); }
   </div>
 </section>
 
-<section class="how" id="how">
+<section class="how hr" id="how">
   <div class="wrap">
     <div class="section-head r" style="margin-bottom:2rem">
       <span class="eyebrow">How it works</span>
       <h2>Patched before your app runs. <em class="serif">Logged after it answers.</em></h2>
     </div>
-    <figure class="flow gb r d1" aria-label="A request leaves the page, reaches The Intervene, and comes back with the mocked response while the real network is bypassed.">
+    <figure class="flow r d1" aria-label="A request leaves the page, reaches The Intervene, and comes back with the mocked response while the real network is bypassed.">
       <svg viewBox="0 0 980 230" role="img">
         <rect class="box" x="10" y="100" width="100" height="100" rx="14"/>
         <rect x="26" y="118" width="40" height="6" rx="3" fill="var(--line-2)"/>
@@ -466,45 +420,45 @@ footer .brand { font-size: .95rem; color: var(--fg); }
         <div class="step"><div><h3>Everything lands in the log</h3><p>Method, URL, headers, bodies, timing, and which rule answered. Click any entry to turn it into a rule with the real shape already filled in.</p></div></div>
       </div>
       <div class="frame r d1">
-        <div class="glow"></div>
         <img src="assets/traffic.png" width="400" height="720" loading="lazy" decoding="async" alt="The Intervene side panel: a traffic log with mocked and modified requests and an expanded response body">
       </div>
     </div>
   </div>
 </section>
 
-<section id="rules">
+<section class="rules hr" id="rules">
   <div class="wrap">
     <div class="section-head r">
       <span class="eyebrow">Rules</span>
       <h2>Four kinds of rule. <em class="serif">A few extras that make them useful.</em></h2>
     </div>
-    <div class="bento">
-      <article class="cell gb c3 r"><span class="tag">mock</span><h3>Answer it yourself</h3><p>Status, headers and body, no network. Bodies are templates, so each response can differ.</p>
+    <div class="grid">
+      <article class="rule r"><span class="tag">mock</span><h3>Answer it yourself</h3><p>Status, headers and body, no network. Bodies are templates, so each response can differ.</p>
         <pre><b>GET /api/orders</b> → <i>200</i>
 { <u>"orders"</u>: [], <u>"total"</u>: 0,
   <u>"fetchedAt"</u>: "{{now.iso}}" }</pre></article>
-      <article class="cell gb c3 r d1"><span class="tag">modify</span><h3>Patch the real response</h3><p>Let the request through, then set, remove, merge or append on the JSON that came back.</p>
+      <article class="rule r d1"><span class="tag">modify</span><h3>Patch the real response</h3><p>Let the request through, then set, remove, merge or append on the JSON that came back.</p>
         <pre><b>GET /api/me</b> → real response, then
 <i>set</i>    plan          "enterprise"
 <i>set</i>    limits.seats  500
 <i>remove</i> trialEndsAt</pre></article>
-      <article class="cell gb c2 r"><span class="tag">sequence</span><h3>Nth call, Nth answer</h3><p>For polling, retries and state machines.</p>
+      <article class="rule r d2"><span class="tag">sequence</span><h3>Nth call, Nth answer</h3><p>For polling, retries and state machines.</p>
         <div class="seq"><div><span>#1</span><span>GET /payments/pay_8f2</span><span class="st p">pending</span></div><div><span>#2</span><span>GET /payments/pay_8f2</span><span class="st p">pending</span></div><div><span>#3</span><span>GET /payments/pay_8f2</span><span class="st c">captured</span></div></div></article>
-      <article class="cell gb c2 r d1"><span class="tag">collection</span><h3>A whole fake resource</h3><p>REST or GraphQL with create, read, update and delete that keeps state. Seed it from JSON.</p>
+      <article class="rule r"><span class="tag">collection</span><h3>A whole fake resource</h3><p>REST or GraphQL with create, read, update and delete that keeps state. Seed it from JSON.</p>
         <pre><b>/api/todos</b>  envelope: items
 GET → list · POST → <i>201</i> stored
 PATCH /:id · DELETE /:id → <i>204</i></pre></article>
-      <article class="cell gb c2 r d2"><span class="tag">scenarios</span><h3>Group and flip</h3><p>Rules belong to scenarios. Turn a whole situation on or off with one switch.</p>
+      <article class="rule r d1"><span class="tag">scenarios</span><h3>Group and flip</h3><p>Rules belong to scenarios. Turn a whole situation on or off with one switch.</p>
         <div class="scen"><span class="on">Empty state</span><span>Checkout 500</span><span class="on">Acme demo</span><span>Slow network</span></div></article>
-      <article class="cell gb c2 r"><span class="tag">templates</span><h3>Dynamic without code</h3><p><code class="inl">{{req.query.id}}</code> <code class="inl">{{match.1}}</code> <code class="inl">{{res.body.items.0.id}}</code> <code class="inl">{{random.uuid}}</code> <code class="inl">{{seq.count}}</code>. Resolved per request. Nothing is evaluated in the page, so strict CSPs are fine.</p></article>
-      <article class="cell gb c2 r d1"><span class="tag">network rules</span><h3>Below the page</h3><p>Set or strip headers, redirect, or block at the browser's network layer. Applies to navigations, scripts and images, not just API calls.</p></article>
-      <article class="cell gb c2 r d2"><span class="tag">log</span><h3>Payloads included</h3><p>Request and response bodies, headers and timing, filterable by tab, by rule, by URL. Credentials in URLs and headers are redacted before anything is stored.</p></article>
+      <article class="rule r d2"><span class="tag">templates</span><h3>Dynamic without code</h3><p><code class="inl">{{req.query.id}}</code> <code class="inl">{{match.1}}</code> <code class="inl">{{random.uuid}}</code> <code class="inl">{{seq.count}}</code>, resolved per request. Nothing is evaluated in the page, so strict CSPs are fine.</p></article>
+      <article class="rule r"><span class="tag">network rules</span><h3>Below the page</h3><p>Set or strip headers, redirect, or block at the browser's network layer. Applies to navigations, scripts and images, not just API calls.</p></article>
+      <article class="rule r d1"><span class="tag">log</span><h3>Payloads included</h3><p>Request and response bodies, headers and timing, filterable by tab, by rule, by URL. Credentials in URLs and headers are redacted before anything is stored.</p></article>
+      <article class="rule r d2"><span class="tag">export</span><h3>Share a state as a file</h3><p>Export rules and scenarios as JSON and hand them to a teammate or attach them to a ticket. They import it and see what you saw.</p></article>
     </div>
   </div>
 </section>
 
-<section class="mcp" id="mcp">
+<section class="mcp hr" id="mcp">
   <div class="wrap">
     <div class="grid">
       <div class="mcp-copy r">
@@ -518,7 +472,7 @@ PATCH /:id · DELETE /:id → <i>204</i></pre></article>
         </div>
       </div>
       <div class="mcp-visual r d1">
-        <div class="paper lav"><img src="assets/people/p-agent.webp" width="880" height="880" loading="lazy" decoding="async" alt="A person leaning back while a small robot points at their laptop screen"></div>
+        <img class="ink" src="assets/ink/agent.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A person leaning back while a small robot points at their laptop screen">
         <div class="transcript" aria-label="Example agent transcript">
           <div class="u">The orders page breaks when the API returns an empty list. Reproduce it.</div>
           <div class="t"><span><b>list_requests</b>  search "/api/orders"  → GET 200, 1 entry</span><span><b>get_request</b>  → { orders: [ … 12 items ], total: 12 }</span><span><b>create_rule</b>  GET /api/orders → 200 { "orders": [], "total": 0 }  · scenario "Empty state"</span></div>
@@ -535,7 +489,7 @@ PATCH /:id · DELETE /:id → <i>204</i></pre></article>
 <section class="privacy" id="privacy">
   <div class="wrap">
     <div class="grid">
-      <div class="paper mint r"><img src="assets/people/p-privacy.webp" width="880" height="880" loading="lazy" decoding="async" alt="A person inside a house outline hugging a laptop, with envelopes staying inside"></div>
+      <img class="ink r" src="assets/ink/privacy.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A person inside a house outline hugging a laptop, with envelopes staying inside">
       <div class="r d1" style="display:grid;gap:1.6rem;min-width:0">
         <div class="section-head" style="margin:0">
           <span class="eyebrow">Privacy</span>
@@ -548,7 +502,6 @@ PATCH /:id · DELETE /:id → <i>204</i></pre></article>
           <li>Tokens, keys and session identifiers in URLs and headers are redacted before storage.</li>
           <li>The MCP server binds to 127.0.0.1 only and refuses anything a web page could send.</li>
           <li>Paused hosts are never mocked or logged. One switch pauses everything.</li>
-          <li>MIT licensed. Read the source.</li>
         </ul>
         <p><a class="btn" href="privacy.html">Read the privacy policy</a></p>
       </div>
@@ -562,10 +515,10 @@ PATCH /:id · DELETE /:id → <i>204</i></pre></article>
       <span class="eyebrow">Get started</span>
       <h2>Three steps. <em class="serif">Two of them optional.</em></h2>
     </div>
-    <div class="cards">
-      <div class="card gb r"><span class="n">01</span><h3>Add to Chrome</h3><p>Install from the Chrome Web Store and open the side panel on any page. Mocking works right away.</p><a class="btn primary" href="https://chromewebstore.google.com/detail/bhjfjnjnpdjkklklicpccmemhkjcghfc">Add to Chrome</a></div>
-      <div class="card gb r d1"><span class="n">02</span><h3>Install the MCP host</h3><p>Only if you want agents involved. Reload the extension once afterwards.</p><div class="cmd"><span class="muted">$</span><code id="cmd-host2">npx the-intervene install</code><button class="copy" data-copy="cmd-host2" type="button">Copy</button></div></div>
-      <div class="card gb r d2"><span class="n">03</span><h3>Register with your agent</h3><p>Claude Code shown. Any MCP client that speaks streamable HTTP works.</p><div class="cmd"><span class="muted">$</span><code id="cmd-mcp2">claude mcp add --transport http intervene http://127.0.0.1:7411/mcp</code><button class="copy" data-copy="cmd-mcp2" type="button">Copy</button></div></div>
+    <div class="cols">
+      <div class="col r"><span class="n">01</span><h3>Add to Chrome</h3><p>Install from the Chrome Web Store and open the side panel on any page. Mocking works right away.</p><a class="btn primary" href="https://chromewebstore.google.com/detail/bhjfjnjnpdjkklklicpccmemhkjcghfc">Add to Chrome</a></div>
+      <div class="col r d1"><span class="n">02</span><h3>Install the MCP host</h3><p>Only if you want agents involved. Reload the extension once afterwards.</p><div class="cmd"><span class="muted">$</span><code id="cmd-host2">npx the-intervene install</code><button class="copy" data-copy="cmd-host2" type="button">Copy</button></div></div>
+      <div class="col r d2"><span class="n">03</span><h3>Register with your agent</h3><p>Claude Code shown. Any MCP client that speaks streamable HTTP works.</p><div class="cmd"><span class="muted">$</span><code id="cmd-mcp2">claude mcp add --transport http intervene http://127.0.0.1:7411/mcp</code><button class="copy" data-copy="cmd-mcp2" type="button">Copy</button></div></div>
     </div>
   </div>
 </section>
@@ -573,9 +526,8 @@ PATCH /:id · DELETE /:id → <i>204</i></pre></article>
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>The Inter<b>vene</b></span></a>
-    <a href="https://github.com/vamsi-kodimela/intervene">Source on GitHub</a>
     <a href="privacy.html">Privacy policy</a>
-    <span>MIT License · <span id="year">2026</span></span>
+    <span>© <span id="year">2026</span> The Intervene</span>
   </div>
 </footer>
 
