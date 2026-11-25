@@ -59,7 +59,7 @@ categories the request log actually touches, and nothing else:
 Leave unticked: personally identifiable information, health, financial, personal communications, location.
 Certify all three: not sold to third parties; not used or transferred for purposes unrelated to the single purpose; not used to determine creditworthiness or for lending.
 
-**Privacy policy URL:** the public URL of `PRIVACY.md` in this repository.
+**Privacy policy URL:** https://vamsi-kodimela.github.io/intervene/privacy.html (GitHub Pages, deployed from `site/` by `.github/workflows/pages.yml`).
 
 ## Distribution
 

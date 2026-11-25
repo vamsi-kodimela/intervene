@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy · The Intervene</title>
+<link rel="icon" href="assets/icon-128.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root { --bg:#0e1016; --bg-2:#141722; --fg:#e8eaf1; --muted:#9aa1b4; --line:rgba(255,255,255,.08); --accent:#7c82ff; --code-bg:#0a0c12;
+  --display:"Bricolage Grotesque","Inter",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f6f6fa; --bg-2:#ffffff; --fg:#151821; --muted:#5b6172; --line:rgba(20,24,40,.1); --accent:#4f46e5; --code-bg:#f0f1f7; color-scheme: light; } }
+:root[data-theme="light"] { --bg:#f6f6fa; --bg-2:#ffffff; --fg:#151821; --muted:#5b6172; --line:rgba(20,24,40,.1); --accent:#4f46e5; --code-bg:#f0f1f7; color-scheme: light; }
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6; font-size: 16px; }
+.wrap { max-width: 44rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 3rem 4rem; }
+a { color: var(--accent); }
+h1, h2 { font-family: var(--display); letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.05; margin: .5rem 0 .5rem; }
+h2 { font-size: 1.3rem; margin: 2.2rem 0 .6rem; }
+p, li { color: var(--fg); } .muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: .1rem .35rem; border-radius: 5px; }
+ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
+.back { font-size: .9rem; text-decoration: none; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .7rem; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← The Intervene</a>
+  <h1>Privacy policy</h1>
+  <p class="muted">Effective 25 November 2026. Covers The Intervene Chrome extension and its optional local MCP server.</p>
+
+  <p>The Intervene is a developer tool. It intercepts, mocks and modifies web requests made by the pages you choose to test, and it lets AI agents on your own computer do the same through a local MCP server. It is built so that nothing you do with it leaves your machine.</p>
+
+  <h2>What the extension processes</h2>
+  <ul>
+    <li><strong>Requests made by web pages you visit.</strong> To mock or modify a request, the extension must see it. It records method, URL, headers, timing and, when enabled in Settings, request and response bodies, into a request log.</li>
+    <li><strong>Your rules, scenarios and settings.</strong> These are stored in Chrome's extension storage.</li>
+  </ul>
+
+  <h2>Where that data lives</h2>
+  <ul>
+    <li>The request log is stored in IndexedDB inside your browser profile. It is cleared every time the browser starts, capped in size, and can be cleared at any moment from the side panel.</li>
+    <li>Rules and settings are stored in <code>chrome.storage.local</code> inside your browser profile and are included only in exports you make yourself.</li>
+    <li>Before anything is written to the log, URL query parameters that look like credentials (token, key, secret, password, auth, session, signature, credential) are replaced with <code>[redacted]</code>, and secret headers (Authorization, Cookie, Set-Cookie, X-Api-Key, Proxy-Authorization, X-Auth-Token) are masked.</li>
+    <li>Hostnames you list under <strong>Paused hosts</strong> are never mocked or logged.</li>
+  </ul>
+
+  <h2>What leaves your device</h2>
+  <p>Nothing. The extension has no servers, no analytics, no crash reporting and no telemetry. It does not download or execute remote code; mock bodies use a placeholder syntax, not scripts.</p>
+  <p>The optional MCP server is a program that runs on your own computer, started by Chrome through native messaging when the extension is enabled. It listens only on the loopback address (127.0.0.1), refuses requests that carry a browser <code>Origin</code> header or a non-loopback <code>Host</code> header, and serves the request log and rule commands to local MCP clients such as coding agents that you have configured. It never connects outward.</p>
+
+  <h2>Data categories declared on the Chrome Web Store</h2>
+  <p>Google requires disclosure of data an extension handles even when it never leaves the device. The Intervene declares the following, all of which describe the on-device request log:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Category</th><th>Why it applies</th></tr>
+    <tr><td>Authentication information</td><td>A login form's request body can contain credentials. Headers and query strings are redacted; bodies are capped and stay on your device.</td></tr>
+    <tr><td>Web history</td><td>Each log entry records the request URL, the page it came from and the time. The log is cleared on browser start.</td></tr>
+    <tr><td>User activity</td><td>Network monitoring is the purpose of the extension.</td></tr>
+    <tr><td>Website content</td><td>Response bodies and headers are stored in the log.</td></tr>
+  </table></div>
+  <p>This data is not sold, not shared with third parties, not used for any purpose other than the extension's single purpose, and not used to determine creditworthiness or for lending.</p>
+
+  <h2>Permissions, and why</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Permission</th><th>Used for</th></tr>
+    <tr><td>Access to all http/https sites</td><td>A request interceptor has to run on whichever site you are testing. It is only active where you use it, and you can pause hosts or the whole extension.</td></tr>
+    <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td>Rules, settings and the on-device request log.</td></tr>
+    <tr><td><code>declarativeNetRequestWithHostAccess</code></td><td>Header, redirect and block rules at the network layer.</td></tr>
+    <tr><td><code>tabs</code></td><td>Showing which tab a logged request came from, and scoping the log to the current tab.</td></tr>
+    <tr><td><code>sidePanel</code></td><td>The user interface.</td></tr>
+    <tr><td><code>nativeMessaging</code></td><td>Starting the local MCP server.</td></tr>
+    <tr><td><code>alarms</code></td><td>Reconnecting to the MCP server once a minute if it is not running.</td></tr>
+  </table></div>
+
+  <h2>Changes and contact</h2>
+  <p>Changes to this policy are published on this page with a new effective date. Questions and concerns: open an issue at <a href="https://github.com/vamsi-kodimela/intervene/issues">github.com/vamsi-kodimela/intervene/issues</a>.</p>
+</main>
+</body>
+</html>
