@@ -18,7 +18,9 @@
     "store-assets": "npm exec -w @intervene/e2e -- tsx scripts/store-assets.ts",
     "zip": "node packages/extension/scripts/zip.mjs",
     "zip:first-upload": "node packages/extension/scripts/zip.mjs --pem",
-    "site:assets": "node -e \"const fs=require('fs');fs.mkdirSync('site/assets',{recursive:true});fs.copyFileSync('screenshots/traffic.png','site/assets/traffic.png');fs.copyFileSync('store/icon-128.png','site/assets/icon-128.png')\""
+    "site:assets": "node -e \"const fs=require('fs');fs.mkdirSync('site/assets',{recursive:true});fs.copyFileSync('screenshots/traffic.png','site/assets/traffic.png');fs.copyFileSync('store/icon-128.png','site/assets/icon-128.png')\"",
+    "video:studio": "npm run studio -w @intervene/video",
+    "video:render": "npm run render -w @intervene/video"
   },
   "engines": {
     "node": ">=22"
