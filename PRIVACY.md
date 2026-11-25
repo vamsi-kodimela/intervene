@@ -36,6 +36,21 @@ native messaging when the extension is enabled. It listens only on the loopback 
 header, and serves the request log and rule commands to local MCP clients such as coding agents
 that you have configured. It never connects outward.
 
+## Data categories declared on the Chrome Web Store
+
+Google requires disclosure of data an extension handles even when it never leaves the device. The
+Intervene declares the following, all of which describe the on-device request log:
+
+| Category | Why it applies |
+|---|---|
+| Authentication information | A login form's request body can contain credentials. Headers and query strings are redacted; bodies are capped and stay on your device. |
+| Web history | Each log entry records the request URL, the page it came from and the time. The log is cleared on browser start. |
+| User activity | Network monitoring is the purpose of the extension. |
+| Website content | Response bodies and headers are stored in the log. |
+
+This data is not sold, not shared with third parties, not used for any purpose other than the
+extension's single purpose, and not used to determine creditworthiness or for lending.
+
 ## Permissions, and why
 
 | Permission | Used for |
