@@ -16,7 +16,8 @@
     "install:host": "node packages/host/dist/cli.js install",
     "brand": "npm exec -w @intervene/e2e -- tsx scripts/render-brand.ts",
     "store-assets": "npm exec -w @intervene/e2e -- tsx scripts/store-assets.ts",
-    "zip": "node packages/extension/scripts/zip.mjs"
+    "zip": "node packages/extension/scripts/zip.mjs",
+    "zip:first-upload": "node packages/extension/scripts/zip.mjs --pem"
   },
   "engines": {
     "node": ">=22"

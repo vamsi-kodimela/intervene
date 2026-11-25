@@ -1,6 +1,10 @@
 // Packs dist/ into release/the-intervene-<version>.zip with manifest.json at the zip root, which is
 // what the Chrome Web Store expects. No dependencies: a minimal zip writer over zlib deflate.
 // Refuses dev builds and version drift between the manifest and package.json.
+//
+// The store rejects a "key" field in the manifest, so it is stripped from the packed copy. To keep
+// the development id (bhjf…) on the FIRST upload of a new item, pass --pem: the private key is added
+// to the zip root as key.pem, which is how the store learns the id. Never pass --pem for updates.
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +21,10 @@ if (/\(dev\)/.test(manifest.name)) throw new Error('dist is a dev build; run `np
 
 const outDir = resolve(root, '..', '..', 'release');
 mkdirSync(outDir, { recursive: true });
-const out = join(outDir, `the-intervene-${pkg.version}.zip`);
+const withPem = process.argv.includes("--pem");
+const out = join(outDir, `the-intervene-${pkg.version}${withPem ? "-first-upload" : ""}.zip`);
+const pemPath = resolve(root, "key.private.pem");
+if (withPem && !statSync(pemPath, { throwIfNoEntry: false })) throw new Error(`--pem needs ${pemPath}`);
 
 function walk(dir) {
   const files = [];
@@ -48,12 +55,22 @@ function dosDateTime(d) {
 const locals = [];
 const centrals = [];
 let offset = 0;
-for (const file of walk(dist)) {
-  const name = Buffer.from(relative(dist, file).split('\\').join('/'), 'utf8');
-  const data = readFileSync(file);
+const inputs = walk(dist).map((file) => {
+  const rel = relative(dist, file).split('\\').join('/');
+  let data = readFileSync(file);
+  if (rel === 'manifest.json') {
+    const { key: _dropped, ...rest } = JSON.parse(data.toString('utf8'));
+    data = Buffer.from(JSON.stringify(rest, null, 2) + '\n');
+  }
+  return { rel, data, mtime: statSync(file).mtime };
+});
+if (withPem) inputs.push({ rel: 'key.pem', data: readFileSync(pemPath), mtime: new Date() });
+
+for (const { rel, data, mtime } of inputs) {
+  const name = Buffer.from(rel, 'utf8');
   const packed = deflateRawSync(data, { level: 9 });
   const crc = crc32(data);
-  const { time, date } = dosDateTime(statSync(file).mtime);
+  const { time, date } = dosDateTime(mtime);
 
   const local = Buffer.alloc(30 + name.length);
   local.writeUInt32LE(0x04034b50, 0);
@@ -107,4 +124,4 @@ end.writeUInt16LE(0, 20);
 
 const zip = Buffer.concat([...locals, cd, end]);
 writeFileSync(out, zip);
-console.log(`${out} (${(zip.length / 1024).toFixed(1)} KB, ${centrals.length} files, ${manifest.name} ${manifest.version})`);
+console.log(`${out} (${(zip.length / 1024).toFixed(1)} KB, ${centrals.length} files, ${manifest.name} ${manifest.version}${withPem ? ", key.pem included: first upload only" : ""})`);

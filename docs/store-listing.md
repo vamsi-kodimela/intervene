@@ -2,7 +2,7 @@
 
 Paste-ready text for the developer dashboard. Assets come from `npm run screenshots && npm run store-assets`
 (`store/screenshots/*.png` at 1280×800, `store/promo-small.png` at 440×280, icon `packages/extension/public/icons/icon-128.png`);
-the upload zip comes from `npm run build && npm run zip` (`release/the-intervene-<version>.zip`).
+the upload zip comes from `npm run build && npm run zip:first-upload` the first time, then `npm run zip` (`release/the-intervene-<version>[-first-upload].zip`).
 
 ## Store listing
 
@@ -57,5 +57,7 @@ Lets developers intercept, mock and modify the web requests made by pages they a
 ## Distribution
 
 Visibility **Unlisted** for the first upload; install from the store link, confirm the MCP host connects, then switch to **Public**.
-Keep the `key` field in the manifest: it is what keeps the store id equal to the development id
-`bhjfjnjnpdjkklklicpccmemhkjcghfc`, which the native-messaging host manifest pins.
+The store rejects a `key` field, so `npm run zip` strips it. For the FIRST upload of the item use
+`npm run zip:first-upload`: it adds `key.private.pem` to the zip root as `key.pem`, which is how the store
+assigns the development id `bhjfjnjnpdjkklklicpccmemhkjcghfc` that the native-messaging host manifest pins.
+Every later update uses the plain `npm run zip` artifact.
