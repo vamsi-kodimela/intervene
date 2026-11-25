@@ -1,6 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { ensureToken, install, registerCommand, status, uninstall } from './install.js';
-import { home, tokenPath, VERSION } from './paths.js';
+import { install, registerCommand, status, uninstall } from './install.js';
+import { home, VERSION } from './paths.js';
 
 const [, , command = 'help', ...rest] = process.argv;
 
@@ -29,7 +28,7 @@ async function main(): Promise<number> {
       out('Next: open chrome://extensions, make sure Intervene is loaded and enabled, then click Reload on it.');
       out('The MCP server starts with the extension. Register it with your agent:');
       out();
-      out(`  ${registerCommand(r.token)}`);
+      out(`  ${registerCommand()}`);
       out();
       out('The side panel → Settings shows the same command (the port may differ if 7411 was busy).');
       return 0;
@@ -38,7 +37,7 @@ async function main(): Promise<number> {
       const removed = uninstall(rest.includes('--purge'));
       if (removed.length === 0) out('Nothing to remove.');
       for (const x of removed) out(`removed ${x}`);
-      if (!rest.includes('--purge')) out(`Kept ${home()} (token, host). Use --purge to delete it too.`);
+      if (!rest.includes('--purge')) out(`Kept ${home()} (host, log). Use --purge to delete it too.`);
       return 0;
     }
     case 'status': {
@@ -52,12 +51,8 @@ async function main(): Promise<number> {
       }
       return 0;
     }
-    case 'token': {
-      out(ensureToken());
-      return 0;
-    }
     case 'register-command': {
-      out(registerCommand(readFileSync(tokenPath(), 'utf8').trim()));
+      out(registerCommand());
       return 0;
     }
     case 'version':
@@ -68,11 +63,10 @@ async function main(): Promise<number> {
     default:
       out(`intervene ${VERSION} — MCP host for the Intervene Chrome extension
 
-  intervene install            register the native-messaging host for Chrome/Chromium/Edge (current user)
+  intervene install             register the native-messaging host for Chrome/Chromium/Edge (current user)
   intervene uninstall [--purge] remove the registration (and ~/.intervene with --purge)
-  intervene status             is the host installed and is the MCP endpoint up?
-  intervene register-command   print the "claude mcp add" command with the bearer token
-  intervene token              print (or create) the bearer token
+  intervene status              is the host installed and is the MCP endpoint up?
+  intervene register-command    print the "claude mcp add" command
 
 Environment: INTERVENE_HOME (default ~/.intervene), INTERVENE_PORT (fixed port; default scans 7411-7420).`);
       return command === 'help' ? 0 : 1;

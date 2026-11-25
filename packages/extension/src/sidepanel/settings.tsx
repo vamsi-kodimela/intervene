@@ -31,7 +31,7 @@ export function Settings({ state, bridge }: { state: IntervenceState; bridge: Br
   };
 
   const port = bridge.port ?? 7411;
-  const register = bridge.token ? `claude mcp add --transport http intervene http://127.0.0.1:${port}/mcp --header "Authorization: Bearer ${bridge.token}"` : `claude mcp add --transport http intervene http://127.0.0.1:${port}/mcp`;
+  const register = `claude mcp add --transport http intervene http://127.0.0.1:${port}/mcp`;
 
   return (
     <div class="settings">

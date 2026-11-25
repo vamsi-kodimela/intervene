@@ -1,6 +1,11 @@
-# Intervene
+<p align="center">
+  <img src="brand/png/logo-light.png#gh-light-mode-only" alt="Intervene" width="420">
+  <img src="brand/png/logo-dark.png#gh-dark-mode-only" alt="Intervene" width="420">
+</p>
 
 Intercept, mock and modify any request in Chrome, with an MCP server so AI agents can do it for you.
+
+Brand assets live in `brand/` (`mark.svg`, `logo.svg`, `logo-dark.svg`); `npm run brand` re-renders the extension icons and PNG previews from them.
 
 - **Mock** a response, **modify** the real one with JSON patches, play a **sequence** of responses, or mock a whole stateful **collection** (REST or GraphQL).
 - **Network rules** rewrite headers, redirect or block at the browser's network layer (navigations, scripts, images too).
@@ -39,10 +44,10 @@ npm run install:host        # or, once published: npx intervene install
 Then reload the extension. The side panel → Settings shows the registration command, for example:
 
 ```sh
-claude mcp add --transport http intervene http://127.0.0.1:7411/mcp --header "Authorization: Bearer <token>"
+claude mcp add --transport http intervene http://127.0.0.1:7411/mcp
 ```
 
-The token lives in `~/.intervene/token`; the endpoint is loopback-only and rejects other hosts.
+No credential is needed: the endpoint binds to loopback only, checks the Host header, and refuses browser-originated requests.
 `node packages/host/dist/cli.js status` tells you whether the endpoint is up. Logs: `~/.intervene/host.log`.
 
 Tools: `intervene_status`, `list_tabs`, `list_rules`, `get_rule`, `create_rule`, `update_rule`, `delete_rule`,

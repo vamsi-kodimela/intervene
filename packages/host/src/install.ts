@@ -1,10 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
-import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_PORT, extensionId, HOST_NAME, home, hostJsPath, isWindows, manifestPath, tokenPath, wrapperPath } from './paths.js';
+import { DEFAULT_PORT, extensionId, HOST_NAME, home, hostJsPath, isWindows, manifestPath, wrapperPath } from './paths.js';
 
 const WIN_KEYS = ['HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts', 'HKCU\\Software\\Chromium\\NativeMessagingHosts', 'HKCU\\Software\\Microsoft\\Edge\\NativeMessagingHosts', 'HKCU\\Software\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts'];
 
@@ -18,27 +17,14 @@ function posixBrowserDirs(): string[] {
   return ['google-chrome', 'google-chrome-beta', 'google-chrome-unstable', 'chromium', 'microsoft-edge', 'BraveSoftware/Brave-Browser'].map((d) => join(base, d));
 }
 
-export function ensureToken(): string {
-  mkdirSync(home(), { recursive: true });
-  if (existsSync(tokenPath())) {
-    const t = readFileSync(tokenPath(), 'utf8').trim();
-    if (t.length >= 32) return t;
-  }
-  const token = randomBytes(32).toString('hex');
-  writeFileSync(tokenPath(), token + '\n', { mode: 0o600 });
-  if (!isWindows) chmodSync(tokenPath(), 0o600);
-  return token;
-}
-
-export function registerCommand(token: string, port = DEFAULT_PORT): string {
-  return `claude mcp add --transport http intervene http://127.0.0.1:${port}/mcp --header "Authorization: Bearer ${token}"`;
+export function registerCommand(port = DEFAULT_PORT): string {
+  return `claude mcp add --transport http intervene http://127.0.0.1:${port}/mcp`;
 }
 
 export interface InstallResult {
   home: string;
   manifest: string;
   registered: string[];
-  token: string;
   extensionId: string;
 }
 
@@ -46,7 +32,6 @@ export function install(): InstallResult {
   const id = extensionId();
   if (!id) throw new Error('extension id unknown: build the host from the repo (it is pinned from packages/extension/key.json) or set INTERVENE_EXTENSION_ID');
   mkdirSync(home(), { recursive: true });
-  const token = ensureToken();
 
   // The host bundle lives next to this CLI; copy it so the install survives npx cache cleanup.
   const src = resolve(dirname(fileURLToPath(import.meta.url)), 'host.js');
@@ -92,7 +77,7 @@ export function install(): InstallResult {
       registered.push(file);
     }
   }
-  return { home: home(), manifest: manifestPath(), registered, token, extensionId: id };
+  return { home: home(), manifest: manifestPath(), registered, extensionId: id };
 }
 
 export function uninstall(purge: boolean): string[] {

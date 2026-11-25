@@ -1,6 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { log } from './log.js';
 import { DEFAULT_PORT, PORT_RANGE, VERSION } from './paths.js';
@@ -10,24 +9,17 @@ const MAX_BODY = 8 * 1024 * 1024;
 const MAX_INFLIGHT = 16;
 
 export interface HttpOptions {
-  token: string;
   runner: CommandRunner;
   /** Fixed port; otherwise scan DEFAULT_PORT..+PORT_RANGE. */
   port?: number;
   extensionConnected: () => boolean;
 }
 
+/** Loopback only, and only when addressed as such (DNS-rebinding protection). */
 function allowedHost(host: string | undefined, port: number): boolean {
   if (!host) return false;
   const h = host.toLowerCase();
   return h === `127.0.0.1:${port}` || h === `localhost:${port}` || h === `[::1]:${port}` || h === '127.0.0.1' || h === 'localhost';
-}
-
-function tokenMatches(header: string | undefined, token: string): boolean {
-  if (!header || !header.startsWith('Bearer ')) return false;
-  const a = createHash('sha256').update(header.slice(7).trim()).digest();
-  const b = createHash('sha256').update(token).digest();
-  return timingSafeEqual(a, b);
 }
 
 function readBody(req: IncomingMessage): Promise<string> {
@@ -48,8 +40,8 @@ function readBody(req: IncomingMessage): Promise<string> {
   });
 }
 
-function json(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}): void {
-  res.writeHead(status, { 'content-type': 'application/json', ...headers });
+function json(res: ServerResponse, status: number, body: unknown): void {
+  res.writeHead(status, { 'content-type': 'application/json' });
   res.end(JSON.stringify(body));
 }
 
@@ -72,8 +64,9 @@ export async function startHttp(opts: HttpOptions): Promise<{ server: Server; po
       json(res, 403, { error: 'forbidden host' });
       return;
     }
-    if (!tokenMatches(req.headers.authorization, opts.token)) {
-      json(res, 401, { error: 'missing or invalid bearer token; see the Intervene side panel → Settings for the registration command' }, { 'www-authenticate': 'Bearer realm="intervene"' });
+    // MCP clients are local processes and send no Origin; a web page always does.
+    if (req.headers.origin !== undefined) {
+      json(res, 403, { error: 'browser-originated requests are not accepted' });
       return;
     }
     if (inflight >= MAX_INFLIGHT) {
@@ -114,11 +107,8 @@ export async function startHttp(opts: HttpOptions): Promise<{ server: Server; po
     const server = createServer((req, res) => void handler(req, res));
     const ok = await new Promise<boolean>((resolve) => {
       server.once('error', (err: NodeJS.ErrnoException) => {
-        if (err.code === 'EADDRINUSE') resolve(false);
-        else {
-          log(`listen error on ${port}: ${err.message}`);
-          resolve(false);
-        }
+        if (err.code !== 'EADDRINUSE') log(`listen error on ${port}: ${err.message}`);
+        resolve(false);
       });
       server.listen(port, '127.0.0.1', () => resolve(true));
     });

@@ -3,7 +3,7 @@ import { writeBridgeStatus } from './storage.js';
 
 /** Frames exchanged with the native host. Kept tiny; the host owns MCP schemas. */
 export type HostToExt =
-  | { t: 'ready'; port?: number; token?: string }
+  | { t: 'ready'; port?: number }
   | { t: 'ping' }
   | { t: 'cmd'; id: string; name: string; params?: unknown };
 
@@ -14,9 +14,8 @@ export async function handleHostMessage(raw: unknown, send: (m: ExtToHost) => vo
   if (!msg || typeof msg !== 'object') return;
   switch (msg.t) {
     case 'ready': {
-      const status: { connected: boolean; at: number; port?: number; token?: string } = { connected: true, at: Date.now() };
+      const status: { connected: boolean; at: number; port?: number } = { connected: true, at: Date.now() };
       if (msg.port !== undefined) status.port = msg.port;
-      if (msg.token !== undefined) status.token = msg.token;
       await writeBridgeStatus(status);
       return;
     }

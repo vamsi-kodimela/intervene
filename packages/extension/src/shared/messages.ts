@@ -31,7 +31,6 @@ export interface BridgeStatus {
   connected: boolean;
   at: number;
   port?: number;
-  token?: string;
 }
 
 export interface NetworkSyncStatus {

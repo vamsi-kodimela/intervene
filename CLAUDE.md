@@ -38,7 +38,7 @@ npm run e2e                               # Playwright against the built extensi
 1. Shared core — done.
 2. Extension skeleton: patch engine, bridge, worker, IndexedDB log, side panel — done, e2e-tested.
 3. MCP host (`packages/host`): Chrome spawns it over native messaging when the extension starts;
-   stateless streamable HTTP on 127.0.0.1:7411 (scans to 7420), bearer token from `~/.intervene/token`,
+   stateless streamable HTTP on 127.0.0.1:7411 (scans to 7420), no auth header (loopback bind + Host check + refusing requests with an Origin header),
    one tool per command; `intervene install|uninstall|status` writes the Windows registry keys or the
    POSIX NativeMessagingHosts manifests — done, e2e-tested (`tests/mcp.spec.ts` needs the host installed).
 4. DNR header/redirect/block — core + worker sync done; UI done.

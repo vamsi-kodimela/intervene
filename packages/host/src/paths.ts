@@ -9,7 +9,6 @@ export const VERSION: string = typeof __VERSION__ === 'string' ? __VERSION__ : '
 export const extensionId = (): string => process.env['INTERVENE_EXTENSION_ID'] || (typeof __EXTENSION_ID__ === 'string' ? __EXTENSION_ID__ : '');
 
 export const home = (): string => process.env['INTERVENE_HOME'] || join(homedir(), '.intervene');
-export const tokenPath = (): string => join(home(), 'token');
 export const hostJsPath = (): string => join(home(), 'host.js');
 export const wrapperPath = (): string => join(home(), process.platform === 'win32' ? 'host.cmd' : 'host.sh');
 export const manifestPath = (): string => join(home(), `${HOST_NAME}.json`);
