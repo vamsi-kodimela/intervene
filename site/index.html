@@ -107,16 +107,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .roles a b { font-weight: 700; color: var(--fg); }
 .roles a:hover { border-color: var(--accent); color: var(--fg); }
 
-/* asks */
-.asks { position: relative; overflow: hidden; padding-block: 1rem; border-block: 1px solid var(--line); }
-.asks::before, .asks::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; z-index: 1; pointer-events: none; }
-.asks::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
-.asks::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
-.track { display: flex; gap: .6rem; width: max-content; }
-.track span { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .95rem; font-size: .86rem; color: var(--muted); white-space: nowrap; }
-.track span::before { content: "›"; color: var(--accent); font-weight: 700; }
-@media (prefers-reduced-motion: no-preference) { .track { animation: slide 56s linear infinite; } .asks:hover .track { animation-play-state: paused; } @keyframes slide { to { transform: translateX(-50%); } } }
-@media (prefers-reduced-motion: reduce) { .track { flex-wrap: wrap; width: auto; } .track .dup { display: none; } }
+/* hero prompt */
+.stage { display: grid; gap: .25rem; justify-items: center; min-width: 0; }
+.prompt { display: flex; align-items: center; gap: .7rem; width: min(100%, 440px); border: 1px solid var(--line-2); border-radius: 12px; padding: .75rem 1rem; background: var(--bg); font-family: var(--mono); font-size: .84rem; margin-top: -.75rem; min-width: 0; }
+.prompt .pk { color: var(--accent); font-weight: 600; font-size: .64rem; letter-spacing: .12em; text-transform: uppercase; flex: none; }
+.prompt .ask-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prompt .caret { width: 2px; height: 1.05em; background: var(--accent); flex: none; }
+@media (prefers-reduced-motion: no-preference) { .prompt .caret { animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0 } } }
 
 /* benefits */
 .benefits .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
@@ -276,34 +273,12 @@ footer .brand { font-size: .95rem; color: var(--fg); }
         <a href="#uc-support"><b>Support</b> replay a customer's bug</a>
       </div>
     </div>
-    <img class="ink r d2" src="assets/ink/hero.webp" width="1024" height="1024" alt="A relaxed person with a laptop redirecting a stream of envelopes with one hand" fetchpriority="high">
+    <div class="stage r d2">
+      <img class="ink" src="assets/ink/hero.webp" width="1024" height="1024" alt="A relaxed person with a laptop redirecting a stream of envelopes with one hand" fetchpriority="high">
+      <div class="prompt" aria-live="polite"><span class="pk">Ask</span><span class="ask-text" id="ask">Show me this dashboard with zero projects</span><span class="caret" aria-hidden="true"></span></div>
+    </div>
   </div>
 </header>
-
-<div class="asks" aria-label="Things people ask their agent to do with The Intervene">
-  <div class="track">
-    <span>Show me this dashboard with zero projects</span>
-    <span>Make checkout return a 500 on the second try</span>
-    <span>Give this demo account the Enterprise plan</span>
-    <span>Mock the invoices API from the OpenAPI spec</span>
-    <span>Replace every name with the longest one in our test set</span>
-    <span>Make the payment poll go pending, pending, captured</span>
-    <span>Return exactly the JSON from ticket 4821</span>
-    <span>Slow every API call down to 3 seconds</span>
-    <span>Strip the auth header and show me what breaks</span>
-    <span>Load 10,000 rows into the orders table</span>
-    <span class="dup">Show me this dashboard with zero projects</span>
-    <span class="dup">Make checkout return a 500 on the second try</span>
-    <span class="dup">Give this demo account the Enterprise plan</span>
-    <span class="dup">Mock the invoices API from the OpenAPI spec</span>
-    <span class="dup">Replace every name with the longest one in our test set</span>
-    <span class="dup">Make the payment poll go pending, pending, captured</span>
-    <span class="dup">Return exactly the JSON from ticket 4821</span>
-    <span class="dup">Slow every API call down to 3 seconds</span>
-    <span class="dup">Strip the auth header and show me what breaks</span>
-    <span class="dup">Load 10,000 rows into the orders table</span>
-  </div>
-</div>
 
 <section class="benefits">
   <div class="wrap">
@@ -527,6 +502,24 @@ footer .brand { font-size: .95rem; color: var(--fg); }
     }, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
     revealables.forEach((el) => io.observe(el));
   } else revealables.forEach((el) => el.classList.add('in'));
+
+  const asks = ['Show me this dashboard with zero projects', 'Make checkout return a 500 on the second try', 'Give this demo account the Enterprise plan', 'Mock the invoices API from the OpenAPI spec', 'Replace every name with the longest one in our test set', 'Make the payment poll go pending, pending, captured', 'Return exactly the JSON from ticket 4821', 'Slow every API call down to 3 seconds', 'Load 10,000 rows into the orders table'];
+  const askEl = document.getElementById('ask');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await wait(2600);
+      for (;;) {
+        const cur = askEl.textContent;
+        for (let k = cur.length; k >= 0; k--) { askEl.textContent = cur.slice(0, k); await wait(14); }
+        i = (i + 1) % asks.length;
+        const next = asks[i];
+        for (let k = 1; k <= next.length; k++) { askEl.textContent = next.slice(0, k); await wait(32); }
+        await wait(2400);
+      }
+    })();
+  }
 
   for (const btn of document.querySelectorAll('.copy')) {
     btn.addEventListener('click', async () => {
