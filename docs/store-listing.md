@@ -50,7 +50,14 @@ Lets developers intercept, mock and modify the web requests made by pages they a
 
 **Remote code:** No. All code ships in the package. Mock bodies use a placeholder syntax that is interpolated, never evaluated.
 
-**Data usage:** The extension does not collect or transmit user data. Request data it processes is stored only inside the user's browser profile and served only to MCP clients on the same machine over the loopback interface. Tick no categories in the data-collection list. Certify: not sold to third parties, not used for purposes unrelated to the single purpose, not used to determine creditworthiness or for lending.
+**Data usage:** The Web Store FAQ says data handled only locally must still be disclosed, so tick the
+categories the request log actually touches, and nothing else:
+- Authentication information (request bodies of login calls can contain credentials; headers and query strings are redacted, bodies are capped and stay on device)
+- Web history (URLs of logged requests with the page URL and time, cleared on browser start)
+- User activity (network monitoring is the extension's purpose)
+- Website content (response bodies and headers)
+Leave unticked: personally identifiable information, health, financial, personal communications, location.
+Certify all three: not sold to third parties; not used or transferred for purposes unrelated to the single purpose; not used to determine creditworthiness or for lending.
 
 **Privacy policy URL:** the public URL of `PRIVACY.md` in this repository.
 
