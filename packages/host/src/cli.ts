@@ -12,11 +12,11 @@ async function main(): Promise<number> {
     case 'install': {
       const major = Number(process.versions.node.split('.')[0]);
       if (major < 22) {
-        out(`Node ${process.versions.node} is too old; Intervene's MCP host needs Node 22 or newer.`);
+        out(`Node ${process.versions.node} is too old; The Intervene's MCP host needs Node 22 or newer.`);
         return 1;
       }
       const r = install();
-      out(`Intervene host ${VERSION} installed to ${r.home}`);
+      out(`The Intervene host ${VERSION} installed to ${r.home}`);
       out(`  extension id : ${r.extensionId}`);
       out(`  manifest     : ${r.manifest}`);
       if (r.registered.length === 0) {
@@ -25,7 +25,7 @@ async function main(): Promise<number> {
         for (const x of r.registered) out(`  registered   : ${x}`);
       }
       out();
-      out('Next: open chrome://extensions, make sure Intervene is loaded and enabled, then click Reload on it.');
+      out('Next: open chrome://extensions, make sure The Intervene is loaded and enabled, then click Reload on it.');
       out('The MCP server starts with the extension. Register it with your agent:');
       out();
       out(`  ${registerCommand()}`);
@@ -61,12 +61,12 @@ async function main(): Promise<number> {
       out(VERSION);
       return 0;
     default:
-      out(`intervene ${VERSION} — MCP host for the Intervene Chrome extension
+      out(`the-intervene ${VERSION} — MCP host for The Intervene Chrome extension
 
-  intervene install             register the native-messaging host for Chrome/Chromium/Edge (current user)
-  intervene uninstall [--purge] remove the registration (and ~/.intervene with --purge)
-  intervene status              is the host installed and is the MCP endpoint up?
-  intervene register-command    print the "claude mcp add" command
+  the-intervene install             register the native-messaging host for Chrome/Chromium/Edge (current user)
+  the-intervene uninstall [--purge] remove the registration (and ~/.intervene with --purge)
+  the-intervene status              is the host installed and is the MCP endpoint up?
+  the-intervene register-command    print the "claude mcp add" command
 
 Environment: INTERVENE_HOME (default ~/.intervene), INTERVENE_PORT (fixed port; default scans 7411-7420).`);
       return command === 'help' ? 0 : 1;

@@ -1,5 +1,5 @@
 /**
- * Intervene data model. Every shape here is the normative contract shared by the page
+ * The Intervene data model. Every shape here is the normative contract shared by the page
  * (injected script), the service worker, the side panel, the MCP host and tests.
  *
  * Forward-only schema: every field added after 0.1 is optional with a documented default.
@@ -31,7 +31,7 @@ export interface Settings {
   maxBodyBytes?: number;
   /** Maximum log entries kept. Default 2000. */
   maxLogEntries?: number;
-  /** Hosts (exact hostname match) on which Intervene never mocks or logs. Default []. */
+  /** Hosts (exact hostname match) on which The Intervene never mocks or logs. Default []. */
   pausedHosts?: string[];
 }
 

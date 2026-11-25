@@ -3,7 +3,7 @@ import { listen } from './state.js';
 import { installXHR } from './xhr.js';
 
 // Runs in the page's MAIN world at document_start, before any page script, so app-level fetch
-// wrappers (auth SDKs, retry layers) wrap Intervene's patched functions rather than the reverse.
+// wrappers (auth SDKs, retry layers) wrap The Intervene's patched functions rather than the reverse.
 (() => {
   const marker = '__intervene_installed__';
   const w = window as unknown as Record<string, unknown>;

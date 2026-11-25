@@ -29,7 +29,7 @@ for (const size of [16, 32, 48, 128]) {
   await render('mark-disabled.svg', size, size, resolve(icons, `icon-disabled-${size}.png`));
 }
 await render('mark.svg', 512, 512, resolve(previews, 'mark-512.png'));
-await render('logo.svg', 1120, 256, resolve(previews, 'logo-light.png'), '#ffffff');
-await render('logo-dark.svg', 1120, 256, resolve(previews, 'logo-dark.png'), '#0f1117');
+await render('logo.svg', 1400, 256, resolve(previews, 'logo-light.png'), '#ffffff');
+await render('logo-dark.svg', 1400, 256, resolve(previews, 'logo-dark.png'), '#0f1117');
 await browser.close();
 console.log(`icons → ${icons}\npreviews → ${previews}`);

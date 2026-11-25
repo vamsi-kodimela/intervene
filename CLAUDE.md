@@ -1,8 +1,8 @@
-# Intervene — working notes for agents
+# The Intervene — working notes for agents
 
 Chrome MV3 extension that intercepts, mocks and modifies requests, with an MCP server for agents.
 Reference design: the Rewire spec (`C:\Users\vamsi\OneDrive\Desktop\REWIRE-SPEC.md`) for the MCP
-host, native messaging, command layer and storage-is-truth model. Intervene extends it with
+host, native messaging, command layer and storage-is-truth model. The Intervene extends it with
 full-payload logging, modify rules, templating, redirect/block, debugger deep mode and WebSocket/SSE.
 
 ## Commands
@@ -39,7 +39,7 @@ npm run e2e                               # Playwright against the built extensi
 2. Extension skeleton: patch engine, bridge, worker, IndexedDB log, side panel — done, e2e-tested.
 3. MCP host (`packages/host`): Chrome spawns it over native messaging when the extension starts;
    stateless streamable HTTP on 127.0.0.1:7411 (scans to 7420), no auth header (loopback bind + Host check + refusing requests with an Origin header),
-   one tool per command; `intervene install|uninstall|status` writes the Windows registry keys or the
+   one tool per command; `the-intervene install|uninstall|status` writes the Windows registry keys or the
    POSIX NativeMessagingHosts manifests — done, e2e-tested (`tests/mcp.spec.ts` needs the host installed).
 4. DNR header/redirect/block — core + worker sync done; UI done.
 5. Collections, sequences, scenarios, modify, templating — done.

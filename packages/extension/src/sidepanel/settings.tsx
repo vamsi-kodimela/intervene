@@ -40,7 +40,7 @@ export function Settings({ state, bridge }: { state: IntervenceState; bridge: Br
           <span class={`dot ${bridge.connected ? 'on' : ''}`} style={{ display: 'inline-block', width: 8, height: 8, borderRadius: 4, background: bridge.connected ? 'var(--ok)' : 'var(--muted)', marginRight: 6 }} />
           MCP server
         </h3>
-        <p>{bridge.connected ? `Running. Started with the extension; agents connect at http://127.0.0.1:${port}/mcp.` : 'Not running. Install the host once (npm run install:host in the repo, or npx intervene install), reload the extension, then retry. Chrome starts it automatically from then on.'}</p>
+        <p>{bridge.connected ? `Running. Started with the extension; agents connect at http://127.0.0.1:${port}/mcp.` : 'Not running. Install the host once (npm run install:host in the repo, or npx the-intervene install), reload the extension, then retry. Chrome starts it automatically from then on.'}</p>
         <div class="inline">
           <button class="btn sm" onClick={() => void chrome.runtime.sendMessage({ t: 'host:retry' })}>
             Retry connection
@@ -70,7 +70,7 @@ export function Settings({ state, bridge }: { state: IntervenceState; bridge: Br
 
       <div class="card">
         <h3>Paused hosts</h3>
-        <p>Intervene never mocks or logs on these hostnames (one per line). Use it for banking, email, anything private.</p>
+        <p>The Intervene never mocks or logs on these hostnames (one per line). Use it for banking, email, anything private.</p>
         <textarea rows={3} value={hosts} placeholder="mail.example.com" onInput={(e) => setHosts((e.target as HTMLTextAreaElement).value)} onBlur={() => void cmd('update_settings', { pausedHosts: hosts.split('\n').map((h) => h.trim()).filter(Boolean) })} />
       </div>
 
@@ -89,7 +89,7 @@ export function Settings({ state, bridge }: { state: IntervenceState; bridge: Br
         {importError ? <div class="error">{importError}</div> : null}
       </div>
 
-      <div class="footer-note">Intervene {__VERSION__}</div>
+      <div class="footer-note">The Intervene {__VERSION__}</div>
     </div>
   );
 }

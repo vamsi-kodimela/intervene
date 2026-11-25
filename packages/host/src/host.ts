@@ -1,4 +1,4 @@
-// Native-messaging MCP host. Chrome spawns this when the Intervene extension calls connectNative;
+// Native-messaging MCP host. Chrome spawns this when The Intervene extension calls connectNative;
 // it lives while the native port is open. stdin/stdout carry Chrome frames; diagnostics go to
 // stderr and ~/.intervene/host.log.
 import { ExtensionBridge } from './bridge.js';

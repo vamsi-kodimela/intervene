@@ -50,7 +50,7 @@ export function install(): InstallResult {
 
   const manifest = {
     name: HOST_NAME,
-    description: 'Intervene MCP host — serves http://127.0.0.1:7411/mcp while the extension runs',
+    description: 'The Intervene MCP host — serves http://127.0.0.1:7411/mcp while the extension runs',
     path: wrapperPath(),
     type: 'stdio',
     allowed_origins: [`chrome-extension://${id}/`],

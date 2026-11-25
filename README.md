@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="brand/png/logo-light.png#gh-light-mode-only" alt="Intervene" width="420">
-  <img src="brand/png/logo-dark.png#gh-dark-mode-only" alt="Intervene" width="420">
+  <img src="brand/png/logo-light.png#gh-light-mode-only" alt="The Intervene" width="420">
+  <img src="brand/png/logo-dark.png#gh-dark-mode-only" alt="The Intervene" width="420">
 </p>
 
-Intercept, mock and modify any request in Chrome, with an MCP server so AI agents can do it for you.
+**The Intervene.** Intercept, mock and modify any request in Chrome, with an MCP server so AI agents can do it for you.
 
 Brand assets live in `brand/` (`mark.svg`, `logo.svg`, `logo-dark.svg`); `npm run brand` re-renders the extension icons and PNG previews from them.
 
@@ -38,7 +38,7 @@ The MCP server is a Node host that Chrome starts over native messaging the momen
 enabled, and stops when the extension goes away. Nothing to run by hand. Install the registration once:
 
 ```sh
-npm run install:host        # or, once published: npx intervene install
+npm run install:host        # or, once published: npx the-intervene install
 ```
 
 Then reload the extension. The side panel → Settings shows the registration command, for example:

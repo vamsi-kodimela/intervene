@@ -1,10 +1,9 @@
 {
-  "name": "intervene",
+  "name": "the-intervene",
   "version": "0.1.0",
-  "private": true,
-  "description": "MCP host and installer for the Intervene Chrome extension.",
+  "description": "MCP host and installer for The Intervene Chrome extension.",
   "type": "module",
-  "bin": { "intervene": "./dist/cli.js" },
+  "bin": { "the-intervene": "./dist/cli.js" },
   "files": ["dist"],
   "scripts": {
     "build": "node scripts/build.mjs",

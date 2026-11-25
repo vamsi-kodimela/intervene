@@ -117,7 +117,7 @@ export function registerTools(server: McpServer, runner: CommandRunner, info: { 
 
   tool(
     'intervene_status',
-    'Connectivity to the extension, the master switch, and counts of rules, scenarios and network rules. Call first to confirm Intervene is reachable.',
+    'Connectivity to the extension, the master switch, and counts of rules, scenarios and network rules. Call first to confirm The Intervene is reachable.',
     {},
     async () => {
       try {
@@ -186,7 +186,7 @@ export function registerTools(server: McpServer, runner: CommandRunner, info: { 
   tool('get_settings', 'Current settings (body capture, caps, paused hosts).', {}, () => run('get_settings', {}), true);
   tool(
     'update_settings',
-    'Change settings. pausedHosts are hostnames Intervene never touches or logs.',
+    'Change settings. pausedHosts are hostnames The Intervene never touches or logs.',
     { logBodies: z.boolean().optional(), maxBodyBytes: z.number().int().optional(), maxLogEntries: z.number().int().optional(), pausedHosts: z.array(z.string()).optional() },
     (a) => run('update_settings', a),
   );

@@ -61,7 +61,7 @@ export class ExtensionBridge {
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
-        reject(new HostError('CMD_TIMEOUT', `the extension did not answer within ${CMD_TIMEOUT_MS / 1000}s — is Chrome running with Intervene enabled?`));
+        reject(new HostError('CMD_TIMEOUT', `the extension did not answer within ${CMD_TIMEOUT_MS / 1000}s — is Chrome running with The Intervene enabled?`));
       }, CMD_TIMEOUT_MS);
       this.pending.set(id, { resolve, reject, timer });
       try {

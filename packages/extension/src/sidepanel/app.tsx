@@ -29,7 +29,7 @@ export function App() {
       <div class="header">
         <span class="brand">
           <span class={`dot ${bridge.connected ? 'on' : ''}`} title={bridge.connected ? 'MCP host connected' : 'MCP host not running'} />
-          Intervene
+          The Intervene
         </span>
         <span class="spacer" />
         <span class="hint" style={{ padding: 0 }}>

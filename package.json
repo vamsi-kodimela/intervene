@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @intervene/core && npm run build -w @intervene/extension && npm run build -w intervene",
+    "build": "npm run build -w @intervene/core && npm run build -w @intervene/extension && npm run build -w the-intervene",
     "dev": "npm run dev -w @intervene/extension",
     "test": "npm run test -w @intervene/core",
     "typecheck": "npm run typecheck --workspaces --if-present",

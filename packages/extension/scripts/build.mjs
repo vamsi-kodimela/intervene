@@ -51,7 +51,7 @@ function writeStatic() {
   cpSync(resolve(root, 'public'), dist, { recursive: true });
   const manifest = {
     manifest_version: 3,
-    name: dev ? 'Intervene (dev)' : 'Intervene',
+    name: dev ? 'The Intervene (dev)' : 'The Intervene',
     description: 'Intercept, mock and modify any request. AI-first: agents drive it over MCP.',
     version: pkg.version,
     minimum_chrome_version: '116',
@@ -64,7 +64,7 @@ function writeStatic() {
       { matches: ['http://*/*', 'https://*/*'], js: ['content.js'], run_at: 'document_start', world: 'ISOLATED', all_frames: true },
     ],
     background: { service_worker: 'background.js', type: 'module' },
-    action: { default_title: 'Intervene', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' } },
+    action: { default_title: 'The Intervene', default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' } },
     side_panel: { default_path: 'sidepanel.html' },
   };
   writeFileSync(resolve(dist, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
