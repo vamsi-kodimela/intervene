@@ -9,3 +9,8 @@ screenshots/
 release/
 store/
 packages/video/public/audio/music.mp3
+
+# Vercel project link
+.vercel
+
+.vercel
