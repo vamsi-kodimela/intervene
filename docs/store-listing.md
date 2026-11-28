@@ -1,7 +1,7 @@
 # Chrome Web Store listing copy
 
 Paste-ready text for the developer dashboard. Assets come from `npm run screenshots && npm run store-assets`
-(`store/screenshots/*.png` at 1280×800, `store/promo-small.png` at 440×280, icon `packages/extension/public/icons/icon-128.png`);
+(`store/screenshots/*.png`, five 1280×800 scenes in the site's visual system, `store/promo-small.png` at 440×280, `store/promo-marquee.png` at 1400×560, icon `packages/extension/public/icons/icon-128.png`);
 the upload zip comes from `npm run build && npm run zip:first-upload` the first time, then `npm run zip` (`release/the-intervene-<version>[-first-upload].zip`).
 
 ## Store listing
