@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..').replace(/\/g, '/');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const hero = `data:image/webp;base64,${readFileSync(`${root}/site/assets/ink/hero.webp`).toString('base64')}`;
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Serif:ital@1&family=Inter:wght@500;600&display=swap';
 const mark = `<svg viewBox="0 0 128 128" width="44" height="44"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c82ff"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#g)"/><path d="M22 84 H48" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M80 44 H106" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none"/><path d="M48 84 L80 44" stroke="#c7d2fe" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="64" cy="64" r="11" fill="#fff"/><circle cx="64" cy="64" r="5" fill="#4f46e5"/></svg>`;
