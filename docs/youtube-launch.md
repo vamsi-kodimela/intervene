@@ -75,7 +75,7 @@ the intervene, api mocking, mock api, chrome extension, request interceptor, moc
 1280×720, same system as the site: white background, the hero ink illustration on the right, three lines of
 Bricolage Grotesque on the left: "Stop waiting on the backend." in near-black and "any state, in seconds" in
 indigo italic serif. Add the Chrome logo small in a corner so it reads as an extension at a glance. Keep text
-under six words per line; it has to read at 160 px wide.
+under six words per line; it has to read at 160 px wide. `npm run video:thumbnail` renders it (light and dark) to `release/the-intervene-launch-thumbnail*.png`.
 
 ## Pinned comment
 
