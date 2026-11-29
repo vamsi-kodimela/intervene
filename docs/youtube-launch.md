@@ -15,7 +15,7 @@ Paste-ready for YouTube Studio. The file is `release/the-intervene-launch.mp4` (
 Stop waiting on the backend. The Intervene is a free Chrome extension that lets you mock, patch or replay any API response your web app makes, in seconds. Empty states, error pages, enterprise plans, 10,000 rows: reach any state on demand, with zero backend changes. Or describe the state in one sentence and let Claude Code, Cursor or any MCP agent build it for you.
 
 ▶ Add to Chrome: https://chromewebstore.google.com/detail/the-intervene/bhjfjnjnpdjkklklicpccmemhkjcghfc
-🌐 Website: https://intervene-alpha.vercel.app
+🌐 Website: https://intervene.simplified.ninja
 💻 Source (open source): https://github.com/vamsi-kodimela/intervene
 
 CHAPTERS
@@ -43,7 +43,7 @@ A local MCP server starts with the extension. Register it once and your coding a
   claude mcp add --transport http intervene http://127.0.0.1:7411/mcp
 
 PRIVACY
-Nothing leaves your machine. No accounts, no servers, no analytics, no remote code. The log clears on browser restart and credentials are redacted before anything is stored. Privacy policy: https://intervene-alpha.vercel.app/privacy
+Nothing leaves your machine. No accounts, no servers, no analytics, no remote code. The log clears on browser restart and credentials are redacted before anything is stored. Privacy policy: https://intervene.simplified.ninja/privacy
 
 WHO IT'S FOR
 Sales demos, front-end engineers building ahead of the API, QA reproducing failures, product reviewing edge cases, designers checking real screens with real content, and support replaying a customer's bug with their data.

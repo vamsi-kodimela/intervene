@@ -5,7 +5,7 @@
 
 **The Intervene.** Intercept, mock and modify any request in Chrome, with an MCP server so AI agents can do it for you.
 
-Install: [Chrome Web Store](https://chromewebstore.google.com/detail/the-intervene/bhjfjnjnpdjkklklicpccmemhkjcghfc) · Website: https://intervene-alpha.vercel.app (source in `site/`, deployed by Vercel and GitHub Pages on push).
+Install: [Chrome Web Store](https://chromewebstore.google.com/detail/the-intervene/bhjfjnjnpdjkklklicpccmemhkjcghfc) · Website: https://intervene.simplified.ninja (source in `site/`, deployed by Vercel on push; GitHub Pages mirrors it).
 
 Brand assets live in `brand/` (`mark.svg`, `logo.svg`, `logo-dark.svg`); `npm run brand` re-renders the extension icons and PNG previews from them.
 
