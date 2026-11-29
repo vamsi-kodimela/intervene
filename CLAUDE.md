@@ -5,6 +5,9 @@ Reference design: the Rewire spec (`C:\Users\vamsi\OneDrive\Desktop\REWIRE-SPEC.
 host, native messaging, command layer and storage-is-truth model. The Intervene extends it with
 full-payload logging, modify rules, templating, redirect/block, debugger deep mode and WebSocket/SSE.
 
+Anything visual (site, store assets, video, social images, side panel) follows `docs/design.md`; read it before
+touching copy, colours, type or illustrations, and update it in the same change if the system moves.
+
 ## Commands
 
 ```sh

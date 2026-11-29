@@ -21,7 +21,8 @@
     "site:assets": "node -e \"const fs=require('fs');fs.mkdirSync('site/assets',{recursive:true});fs.copyFileSync('screenshots/traffic.png','site/assets/traffic.png');fs.copyFileSync('store/icon-128.png','site/assets/icon-128.png')\"",
     "video:studio": "npm run studio -w @intervene/video",
     "video:render": "npm run render -w @intervene/video",
-    "video:thumbnail": "npm exec -w @intervene/e2e -- node scripts/thumbnail.mjs"
+    "video:thumbnail": "npm exec -w @intervene/e2e -- node scripts/thumbnail.mjs",
+    "social:linkedin": "npm exec -w @intervene/e2e -- node scripts/linkedin.mjs"
   },
   "engines": {
     "node": ">=22"
